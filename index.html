@@ -1,0 +1,3572 @@
+<!--
+  Copyright (c) 2026 TYRAN QUE ENTERPRISES PRIVATE BUSINESS CORPORATION. All Rights Reserved.
+
+  This software is the proprietary and confidential information of
+  TYRAN QUE ENTERPRISES PRIVATE BUSINESS CORPORATION.
+
+  Use is subject to license terms. This software is provided "AS IS",
+  without warranty of any kind, express or implied. Unauthorized
+  reproduction, distribution, or modification is explicitly prohibited.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tyranqué — Business Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+/* ─── CSS Variables ─── */
+:root {
+  --navy: #0F2A4A;
+  --navy-deep: #0A1B33;
+  --gold: #C9A344;
+  --gold-soft: #E4CE8E;
+  --cream: #F6F2E9;
+  --ink: #14213D;
+  --ink-soft: #4B5A73;
+  --line: #DDD5C2;
+  --success: #2F7D5C;
+  --danger: #B5432E;
+  --card: #FFFFFF;
+  --radius: 10px;
+  --cat-vehicles: #2B6B8F;
+  --cat-electronics: #4A7B9D;
+  --cat-property: #8B6B4D;
+  --cat-fashion: #A85A7A;
+  --cat-home: #6B8F5A;
+  --cat-art: #9A7B4D;
+  --cat-industrial: #5A6B7A;
+  --cat-food: #B58A4A;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+h1, h2, h3, .display { font-family: 'Cinzel', serif; letter-spacing: .02em; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+a { color: inherit; }
+
+/* ─── Shell ─── */
+.shell { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 220px; flex-shrink: 0; background: var(--navy-deep); color: #EDE7D6;
+  display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+}
+.brand {
+  padding: 22px 20px 16px;
+  border-bottom: 1px solid rgba(237,231,214,.12);
+}
+.brand .mark {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+.brand .sub {
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #9AA9C2;
+  margin-top: 4px;
+}
+nav { padding: 14px 10px; flex: 1; overflow-y: auto; }
+.nav-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 11px 12px; margin-bottom: 3px;
+  background: none; border: none;
+  color: #C7D0E0; font-family: 'Inter'; font-size: 13.5px; font-weight: 500;
+  text-align: left; border-radius: 8px; cursor: pointer; transition: .15s;
+}
+.nav-btn .ic { width: 18px; text-align: center; font-size: 14px; }
+.nav-btn:hover { background: rgba(237,231,214,.06); color: #fff; }
+.nav-btn.active { background: rgba(201,163,68,.16); color: var(--gold-soft); }
+.sidebar-foot {
+  padding: 14px 18px;
+  border-top: 1px solid rgba(237,231,214,.12);
+  font-size: 11px; color: #7E8CA6;
+}
+.sidebar-foot .env { color: var(--gold-soft); font-family: 'JetBrains Mono'; }
+
+/* ─── Main ─── */
+.main { flex: 1; min-width: 0; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 28px; background: var(--card); border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 5; flex-wrap: wrap; gap: 10px;
+}
+.topbar .left { display: flex; flex-direction: column; }
+.topbar h2 { margin: 0; font-size: 17px; color: var(--navy-deep); }
+.topbar .crumb {
+  font-size: 11.5px; color: var(--ink-soft); text-transform: uppercase;
+  letter-spacing: .08em; margin-bottom: 2px;
+}
+.topbar .right { display: flex; align-items: center; gap: 12px; }
+.auth-btn {
+  background: var(--gold); color: var(--navy-deep); border: none;
+  padding: 6px 14px; border-radius: 6px; font-weight: 600; font-size: 12px;
+  cursor: pointer; transition: .15s;
+}
+.auth-btn:hover { background: var(--gold-soft); }
+.auth-btn.outline {
+  background: transparent; border: 1.5px solid var(--gold); color: var(--gold);
+}
+.auth-btn.outline:hover { background: var(--gold); color: var(--navy-deep); }
+.trust-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--cream); border: 1px solid var(--line);
+  padding: 6px 12px 6px 6px; border-radius: 30px;
+}
+.trust-ring {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  background: conic-gradient(var(--gold) calc(var(--tp,72)*1%), #E8E1CE 0);
+  display: flex; align-items: center; justify-content: center;
+}
+.trust-ring::after {
+  content: "";
+  width: 22px; height: 22px; border-radius: 50%; background: var(--card);
+}
+.trust-chip .val { font-size: 12px; font-weight: 600; color: var(--navy-deep); }
+.trust-chip .lbl {
+  font-size: 9.5px; color: var(--ink-soft); text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.cart-chip {
+  position: relative; display: flex; align-items: center; gap: 6px;
+  background: var(--cream); border: 1px solid var(--line);
+  padding: 8px 12px; border-radius: 8px; cursor: pointer;
+  font-size: 13px; font-weight: 600; color: var(--navy-deep);
+}
+.cart-chip .count {
+  position: absolute; top: -6px; right: -6px; background: var(--danger);
+  color: #fff; font-size: 10px; font-weight: 700;
+  min-width: 17px; height: 17px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; padding: 0 4px;
+}
+
+/* ─── Views ─── */
+.view { display: none; padding: 26px 28px 60px; max-width: 1180px; }
+.view.active { display: block; }
+.app-footer { padding: 18px 28px 28px; max-width: 1180px; text-align: center; }
+.app-footer p { font-size: 11px; color: var(--ink-soft); letter-spacing: .02em; }
+
+.page-head { margin-bottom: 20px; }
+.page-head h1 { font-size: 22px; margin: 0 0 4px; color: var(--navy-deep); }
+.page-head p { margin: 0; color: var(--ink-soft); font-size: 13.5px; max-width: 640px; }
+
+/* ─── Grid ─── */
+.grid { display: grid; gap: 16px; }
+.grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.grid.cols-3 { grid-template-columns: repeat(3,1fr); }
+@media(max-width:900px) { .grid.cols-2,.grid.cols-3 { grid-template-columns: 1fr; } }
+
+/* ─── Cards ─── */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.card h3 { font-size: 14.5px; margin: 0 0 10px; color: var(--navy-deep); }
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 16px; border-radius: 7px; border: 1px solid transparent;
+  font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter';
+  transition: .15s;
+}
+.btn-primary { background: var(--navy-deep); color: #fff; }
+.btn-primary:hover { background: var(--navy); }
+.btn-gold { background: var(--gold); color: var(--navy-deep); }
+.btn-gold:hover { background: var(--gold-soft); }
+.btn-outline { background: none; border-color: var(--line); color: var(--ink); }
+.btn-outline:hover { border-color: var(--navy); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { filter: brightness(0.85); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.sm { padding: 6px 11px; font-size: 12px; }
+.btn.full { width: 100%; }
+
+/* ─── Badges ─── */
+.badge {
+  display: inline-block; padding: 2px 9px; border-radius: 20px;
+  font-size: 10.5px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.badge.live { background: #FDECEA; color: var(--danger); }
+.badge.open { background: #E9F4EE; color: var(--success); }
+.badge.locked { background: #F1EEE3; color: var(--ink-soft); }
+.badge.gold { background: #FBF1D9; color: #96751C; }
+.badge.stock-low { background: #FEF3C7; color: #92400e; }
+.badge.stock-out { background: #FEE2E2; color: #991b1b; }
+.badge.stock-in { background: #D1FAE5; color: #065f46; }
+.badge.pending { background: #FEF3C7; color: #92400e; }
+.badge.verified { background: #D1FAE5; color: #065f46; }
+.badge.rejected { background: #FEE2E2; color: #991b1b; }
+
+/* ─── Category Filter ─── */
+.cat-filter {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px;
+  padding: 4px 0 8px; border-bottom: 1px solid var(--line);
+}
+.cat-filter button {
+  background: var(--cream); border: 1.5px solid var(--line);
+  border-radius: 30px; padding: 6px 14px;
+  font-size: 12px; font-weight: 600; font-family: 'Inter';
+  cursor: pointer; transition: .15s; color: var(--ink-soft);
+  white-space: nowrap; display: flex; align-items: center; gap: 5px;
+}
+.cat-filter button:hover { border-color: var(--gold); color: var(--navy-deep); background: #fff; }
+.cat-filter button.active {
+  background: var(--navy-deep); border-color: var(--navy-deep);
+  color: var(--gold-soft);
+}
+.cat-filter button .cat-dot {
+  width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+}
+.cat-filter .cat-count {
+  font-size: 9px; font-weight: 400; color: var(--ink-soft);
+  background: #e8e1ce; padding: 0 6px; border-radius: 10px; margin-left: 2px;
+}
+.cat-filter button.active .cat-count {
+  background: rgba(237,231,214,.2); color: var(--gold-soft);
+}
+
+/* ─── Cat badge on auction cards ─── */
+.cat-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; font-weight: 600;
+  padding: 2px 8px 2px 6px; border-radius: 20px;
+  text-transform: none; letter-spacing: 0;
+}
+.cat-badge .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+
+/* ─── Auction card ─── */
+.auction { position: relative; overflow: hidden; }
+.auction .img {
+  height: 110px; border-radius: 7px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-soft); font-size: 26px; margin-bottom: 12px;
+}
+.auction .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
+.auction .price { font-size: 19px; font-weight: 700; color: var(--navy-deep); }
+.auction .price small { font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+.timer { font-family: 'JetBrains Mono'; font-size: 12px; color: var(--danger); font-weight: 600; }
+.bid-row { display: flex; gap: 8px; margin-top: 12px; }
+.bid-row input {
+  flex: 1; border: 1px solid var(--line); border-radius: 7px;
+  padding: 8px 10px; font-size: 13px; font-family: 'JetBrains Mono';
+}
+.auction .cat-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+
+/* ─── Club buying ─── */
+.pool-bar { height: 9px; border-radius: 6px; background: #EFE9D8; overflow: hidden; margin: 10px 0 6px; }
+.pool-bar > div { height: 100%; background: linear-gradient(90deg,var(--gold),var(--gold-soft)); }
+.avatars { display: flex; margin-top: 8px; }
+.avatars span {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--navy);
+  color: #EDE7D6; font-size: 10.5px;
+  display: flex; align-items: center; justify-content: center;
+  margin-left: -8px; border: 2px solid #fff; font-weight: 600;
+}
+.avatars span:first-child { margin-left: 0; }
+
+/* ─── Courier tracker ─── */
+.track-line { position: relative; padding-left: 26px; margin-top: 16px; }
+.track-line::before {
+  content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px;
+  width: 2px; background: var(--line);
+}
+.track-step { position: relative; padding-bottom: 22px; }
+.track-step::before {
+  content: ""; position: absolute; left: -26px; top: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--card); border: 2.5px solid var(--line);
+}
+.track-step.done::before { background: var(--success); border-color: var(--success); }
+.track-step.active::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,163,68,.25); }
+.track-step .t { font-size: 13px; font-weight: 600; color: var(--navy-deep); }
+.track-step .d { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+
+/* ─── Fee gate ─── */
+.gate { background: var(--navy-deep); color: #EDE7D6; border-radius: var(--radius); padding: 22px; text-align: center; }
+.gate .lock { font-size: 30px; margin-bottom: 8px; }
+.gate h3 { color: var(--gold-soft); margin: 0 0 6px; }
+.gate p { color: #B9C4DA; font-size: 13px; max-width: 380px; margin: 0 auto 16px; }
+.unlocked { background: #0F2A4A; border-radius: var(--radius); padding: 20px; color: #EDE7D6; }
+
+/* ─── Seller deposit ─── */
+.dep-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.dep-copy h3 { margin: 0 0 4px; }
+.dep-copy p { margin: 0; color: var(--ink-soft); font-size: 13px; max-width: 420px; }
+.tswitch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+.tswitch input { opacity: 0; width: 0; height: 0; }
+.tslider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: #DDD5C2; border-radius: 24px; transition: .15s;
+}
+.tslider::before {
+  content: ''; position: absolute; height: 18px; width: 18px;
+  left: 3px; bottom: 3px; background: #fff; border-radius: 50%;
+  transition: .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+.tswitch input:checked + .tslider { background: var(--gold); }
+.tswitch input:checked + .tslider::before { transform: translateX(20px); }
+.dep-detail { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.dep-amount-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.dep-amount-row label { font-size: 12.5px; color: var(--ink-soft); }
+.dep-amount-row select {
+  border: 1px solid var(--line); border-radius: 7px;
+  padding: 6px 10px; font-size: 13px; font-family: 'JetBrains Mono'; background: #fff;
+}
+.dep-note { font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+.dep-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; color: var(--gold-soft);
+  background: var(--navy-deep); padding: 4px 10px; border-radius: 99px;
+  margin-top: 10px;
+}
+
+/* ─── Off-platform warning ─── */
+.off-platform-warning {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: #FBEAEA; border: 1px solid #E8B4B4;
+  border-radius: var(--radius); padding: 14px 18px; margin-bottom: 16px;
+}
+.off-platform-warning .opw-icon { font-size: 18px; line-height: 1.4; flex-shrink: 0; }
+.off-platform-warning strong { display: block; color: #9A2E2E; font-size: 13.5px; margin-bottom: 2px; }
+.off-platform-warning span { color: #7A3A3A; font-size: 12.5px; line-height: 1.6; }
+
+/* ─── Security Score ─── */
+.security-chip { cursor: pointer; }
+.security-chip:hover { opacity: 0.85; }
+.sec-ring {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  background: conic-gradient(var(--gold-soft) calc(var(--sp,25)*1%), #E8E1CE 0);
+  display: flex; align-items: center; justify-content: center;
+}
+.sec-ring::after {
+  content: "";
+  width: 22px; height: 22px; border-radius: 50%; background: var(--card);
+}
+.modal-box.wide { max-width: 640px; }
+.sec-summary {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px; background: var(--cream); border-radius: 10px; margin-bottom: 18px;
+}
+.sec-summary-ring {
+  width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+  background: conic-gradient(var(--gold) calc(var(--sp,25)*1%), #E8E1CE 0);
+  display: flex; align-items: center; justify-content: center;
+}
+.sec-summary-ring::after {
+  content: attr(data-v);
+  width: 44px; height: 44px; border-radius: 50%; background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono'; font-size: 12px; font-weight: 700; color: var(--navy-deep);
+}
+.sec-summary-copy strong { display: block; font-size: 14px; color: var(--navy-deep); }
+.sec-summary-copy span { font-size: 12px; color: var(--ink-soft); }
+.sec-legend { display: flex; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+.sec-legend span { font-size: 11px; color: var(--ink-soft); display: flex; align-items: center; gap: 5px; }
+.sec-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.sec-dot.live { background: #38a169; }
+.sec-dot.partial { background: #c9a84c; }
+.sec-dot.planned { background: #cbd5e0; }
+.sec-layers { display: flex; flex-direction: column; gap: 10px; max-height: 56vh; overflow-y: auto; }
+.sec-layer {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px;
+}
+.sec-layer-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.sec-layer-num.red { background: #fff5f5; border: 2px solid #e53e3e; color: #e53e3e; }
+.sec-layer-num.gold { background: #fffaf0; border: 2px solid #c9a84c; color: #c9a84c; }
+.sec-layer-num.green { background: #f0fff4; border: 2px solid #38a169; color: #38a169; }
+.sec-layer-num.blue { background: #ebf8ff; border: 2px solid #4ab8d8; color: #4ab8d8; }
+.sec-layer-num.navy { background: #0d1b2e; border: 2px solid #c9a84c; color: #c9a84c; }
+.sec-layer-title { font-size: 13px; font-weight: 700; color: var(--navy-deep); }
+.sec-layer-sub { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; line-height: 1.5; }
+.sec-status-pill {
+  margin-left: auto; flex-shrink: 0; font-size: 10px; font-weight: 600;
+  padding: 3px 9px; border-radius: 99px; white-space: nowrap;
+}
+.sec-status-pill.live { background: #f0fff4; color: #38a169; }
+.sec-status-pill.partial { background: #fffaf0; color: #c9a84c; }
+.sec-status-pill.planned { background: #f1f5f9; color: #94a3b8; }
+.sec-layer-row-top { display: flex; align-items: flex-start; gap: 12px; width: 100%; }
+.kv { display: flex; justify-content: space-between; font-size: 13px; padding: 7px 0; border-bottom: 1px dashed rgba(237,231,214,.15); }
+.kv:last-child { border: none; }
+
+/* ─── Trust score ─── */
+.score-hero { display: flex; align-items: center; gap: 22px; }
+.big-ring {
+  width: 100px; height: 100px; border-radius: 50%; flex-shrink: 0;
+  background: conic-gradient(var(--gold) calc(var(--tp,72)*1%), #E8E1CE 0);
+  display: flex; align-items: center; justify-content: center;
+}
+.big-ring::after {
+  content: attr(data-v);
+  width: 78px; height: 78px; border-radius: 50%; background: var(--card);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel'; font-size: 22px; font-weight: 700; color: var(--navy-deep);
+}
+.factor {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.factor:last-child { border: none; }
+.factor .fbar { width: 120px; height: 6px; background: #EFE9D8; border-radius: 4px; overflow: hidden; }
+.factor .fbar > div { height: 100%; background: var(--success); }
+.factor-label { display: flex; flex-direction: column; gap: 4px; }
+.factor-tags { display: flex; gap: 5px; }
+.factor-tag {
+  font-family: 'JetBrains Mono'; font-size: 9.5px; font-weight: 700;
+  color: var(--gold-soft); background: var(--navy-deep);
+  border-radius: 99px; padding: 2px 7px; cursor: pointer;
+  transition: .15s; border: none;
+}
+.factor-tag:hover { background: var(--gold); color: var(--navy-deep); }
+.trust-layers-link {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-top: 14px; padding: 10px 12px;
+  background: var(--cream); border-radius: 8px; font-size: 12px; color: var(--ink-soft);
+}
+.trust-layers-link button { flex-shrink: 0; }
+.sec-feeds-tag {
+  font-size: 9.5px; font-weight: 600; color: #8A6B28;
+  background: #fffaf0; border: 1px solid #c9a84c;
+  border-radius: 99px; padding: 2px 8px; margin-top: 6px; display: inline-block;
+}
+.sec-layer.highlight { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,163,68,0.2); }
+
+/* ─── Product card ─── */
+.product-card .img {
+  height: 110px; border-radius: 7px; background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-soft); font-size: 26px; margin-bottom: 12px;
+}
+.product-card .img img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
+.product-card .row { display: flex; justify-content: space-between; align-items: center; }
+.product-card .price { font-weight: 700; font-size: 16px; color: var(--navy-deep); }
+.product-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* ─── Cart ─── */
+.cart-line {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.cart-line:last-child { border: none; }
+.cart-line .thumb {
+  width: 44px; height: 44px; border-radius: 6px; background: var(--cream);
+  display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.cart-line .info { flex: 1; min-width: 0; }
+.cart-line .name { font-weight: 600; font-size: 13px; }
+.cart-line .meta { font-size: 11.5px; color: var(--ink-soft); }
+.qty-stepper { display: flex; align-items: center; gap: 6px; }
+.qty-stepper button {
+  width: 24px; height: 24px; border-radius: 5px;
+  border: 1px solid var(--line); background: var(--card);
+  cursor: pointer; font-size: 13px; line-height: 1;
+}
+.qty-stepper span { min-width: 18px; text-align: center; font-size: 13px; font-weight: 600; }
+.cart-line .line-total { font-weight: 700; font-size: 13px; width: 64px; text-align: right; }
+.remove-x { background: none; border: none; color: var(--ink-soft); cursor: pointer; font-size: 15px; padding: 0 2px; }
+.remove-x:hover { color: var(--danger); }
+.upload-zone {
+  border: 1.5px dashed var(--line); border-radius: 8px;
+  padding: 14px; text-align: center; font-size: 12.5px; color: var(--ink-soft);
+}
+.proof-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px;
+}
+.proof-row:last-child { border: none; }
+
+/* ─── Modals ─── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(11,30,63,0.5); backdrop-filter: blur(3px);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease; padding: 1rem;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal-box {
+  background: white; border-radius: 12px; max-width: 520px; width: 100%;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 20px 60px rgba(11,30,63,0.3);
+  transform: translateY(12px); transition: transform 0.25s ease;
+  max-height: 90vh; overflow-y: auto; position: relative;
+}
+.modal-overlay.open .modal-box { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 0.75rem; right: 1rem;
+  font-size: 1.75rem; line-height: 1; color: #8b8b8b;
+  cursor: pointer; transition: color 0.15s; background: none; border: none; padding: 0 0.25rem;
+}
+.modal-close:hover { color: var(--navy); }
+.modal-box h2 { font-family: 'Cinzel'; margin-top: 0; }
+.modal-box form { display: flex; flex-direction: column; gap: 12px; }
+.modal-box input, .modal-box textarea, .modal-box select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 7px; font-size: 13px; font-family: 'Inter';
+}
+.modal-box input:focus, .modal-box textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* ─── Toast ─── */
+.toast {
+  position: fixed; bottom: 22px; right: 22px;
+  background: var(--navy-deep); color: var(--gold-soft);
+  padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  transform: translateY(20px); opacity: 0; pointer-events: none;
+  transition: .25s; z-index: 50; max-width: 400px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.error { background: var(--danger); color: #fff; }
+
+.empty { text-align: center; padding: 40px 20px; color: var(--ink-soft); }
+.empty .ic { font-size: 26px; margin-bottom: 8px; }
+
+/* ─── Sourcing calculator ─── */
+.src-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media(max-width:640px) { .src-grid { grid-template-columns: 1fr; } }
+.src-grid.cols-3 { grid-template-columns: repeat(3,1fr); }
+.src-grid label {
+  display: block; font-size: 11px; font-weight: 600; color: var(--ink-soft);
+  text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px;
+}
+.src-grid input, .src-grid select {
+  width: 100%; padding: 9px 10px; border: 1px solid var(--line);
+  border-radius: 7px; font-size: 13px; font-family: 'Inter'; background: var(--cream);
+}
+.src-grid input:focus, .src-grid select:focus { outline: 2px solid var(--gold); outline-offset: 1px; background: #fff; }
+.link-warn { font-size: 11.5px; margin-top: 5px; padding: 6px 9px; border-radius: 6px; display: none; }
+.link-warn.show { display: block; }
+.link-warn.bad { background: #FEE2E2; color: #991b1b; }
+.link-warn.ok { background: #D1FAE5; color: #065f46; }
+.tier-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 11px; border-radius: 8px; font-size: 13px;
+  background: var(--cream); color: var(--ink-soft); margin-bottom: 5px;
+}
+.tier-row.current { background: #D1FAE5; color: #065f46; font-weight: 700; border: 1px solid #9fd8bc; }
+.freight-partner {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--line);
+  cursor: pointer; margin-bottom: 8px; transition: .15s;
+}
+.freight-partner:hover { border-color: var(--gold); }
+.freight-partner.selected { border-color: var(--gold); background: #FBF1D9; }
+.freight-partner .fp-name { font-weight: 600; font-size: 13px; color: var(--navy-deep); }
+.freight-partner .fp-area { font-size: 11px; color: var(--ink-soft); }
+.freight-partner .fp-rate { font-family: 'JetBrains Mono'; font-size: 12.5px; font-weight: 700; color: var(--navy-deep); white-space: nowrap; }
+.zimra-box { background: #FBF1D9; border: 1px solid #E7D497; border-radius: 8px; padding: 14px; }
+.landed-total {
+  background: var(--navy-deep); color: #EDE7D6; border-radius: 10px;
+  padding: 16px 18px; display: flex; justify-content: space-between; align-items: center;
+}
+.landed-total .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--gold-soft); }
+.landed-total .val { font-family: 'Cinzel'; font-size: 22px; font-weight: 700; }
+.quote-line {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 12.5px;
+}
+.quote-line:last-child { border: none; }
+.quote-line .ql-info { flex: 1; min-width: 0; }
+.quote-line .ql-link {
+  font-weight: 600; font-size: 12.5px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; max-width: 100%;
+}
+.quote-line .ql-meta { color: var(--ink-soft); font-size: 11px; margin-top: 2px; }
+.quote-line .ql-total { font-weight: 700; font-size: 13px; width: 74px; text-align: right; }
+
+code.inline { background: #EFE9D8; padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono'; font-size: 12px; }
+.dev-note { background: #FBF1D9; border: 1px solid #E7D497; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #7A5E14; margin-bottom: 18px; }
+.hidden { display: none !important; }
+.mt-2 { margin-top: 8px; }
+.text-sm { font-size: 13px; }
+.text-gray { color: var(--ink-soft); }
+.flex { display: flex; }
+.gap-2 { gap: 8px; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.w-full { width: 100%; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text-center { text-align: center; }
+.text-xs { font-size: 11px; }
+.py-8 { padding-top: 32px; padding-bottom: 32px; }
+
+/* ─── Type toggle (used by Property Browse/My Listings/Inquiries tabs) ─── */
+.type-toggle { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.type-toggle button {
+  padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line);
+  background: var(--card); cursor: pointer; font-weight: 600; font-size: 12px;
+  font-family: 'Inter'; transition: .15s; color: var(--ink-soft);
+}
+.type-toggle button:hover { border-color: var(--gold); color: var(--navy-deep); }
+.type-toggle button.active { border-color: var(--gold); background: var(--gold); color: var(--navy-deep); }
+
+.terms-box { max-height: 260px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-size: 12.5px; line-height: 1.6; background: var(--cream); }
+.terms-box h4 { margin: 10px 0 4px; color: var(--navy-deep); font-family: 'Cinzel', serif; font-size: 13px; }
+.terms-box h4:first-child { margin-top: 0; }
+
+/* ─── Domain Tools (Verify + Lookup), dv-* scoped to avoid any collision ─── */
+.dv-domain-form { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0; }
+.dv-domain-input {
+  flex:1; min-width:200px; padding:10px 14px; border:2px solid var(--line); border-radius:7px;
+  font-size:14px; font-family:'JetBrains Mono',monospace; background:#fff; transition:border-color .3s;
+}
+.dv-domain-input:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 4px rgba(201,163,68,.12); }
+.dv-domain-input:disabled { opacity:.6; cursor:not-allowed; }
+.dv-error { padding:10px 14px; background:#fee2e2; border:1px solid #fecaca; border-radius:7px; color:var(--danger); margin:10px 0; font-weight:500; display:none; }
+.dv-error.show { display:block; }
+.dv-loading { text-align:center; padding:24px 0; display:none; }
+.dv-loading.show { display:block; }
+.dv-spinner { border:4px solid var(--line); border-top:4px solid var(--gold); border-radius:50%; width:36px; height:36px; animation:dvSpin .9s linear infinite; margin:0 auto 8px; }
+@keyframes dvSpin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
+.dv-summary { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; margin-bottom:14px; }
+.dv-summary .item { background:var(--cream); padding:10px 14px; border-radius:7px; border:1px solid var(--line); }
+.dv-summary .item .label { font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); font-weight:600; }
+.dv-summary .item .value { font-size:14px; font-weight:700; margin-top:2px; }
+.dv-summary .item .value.pass { color:var(--success); }
+.dv-summary .item .value.fail { color:var(--danger); }
+.dv-summary .item .value.warn { color:#d97706; }
+.dv-warnings { background:#fef3c7; border:1px solid #fcd34d; border-radius:7px; padding:10px 14px; margin:12px 0; }
+.dv-warnings h4 { font-size:12px; color:#92400e; margin-bottom:4px; }
+.dv-warnings ul { list-style:none; padding:0; font-size:13px; color:#78350f; }
+.dv-warnings ul li { padding:2px 0; }
+.dv-warnings ul li::before { content:"⚠️ "; }
+.dv-verified-box { text-align:center; padding:16px 0; }
+.dv-verified-box .big-check { font-size:48px; margin-bottom:8px; }
+.dv-score-display { display:inline-block; padding:8px 24px; background:var(--navy-deep); color:var(--gold-soft); border-radius:30px; font-family:'Cinzel',serif; font-size:20px; margin:12px 0; }
+.dv-ownership-note { max-width:480px; margin:0 auto 14px; font-size:12.5px; color:var(--ink-soft); line-height:1.6; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:10px 14px; text-align:left; }
+.dv-ownership-note strong { color:var(--navy-deep); }
+.dv-records { text-align:left; background:var(--cream); padding:14px 18px; border-radius:8px; margin:14px 0; border:1px solid var(--line); }
+.dv-records h4 { font-size:12px; color:var(--ink-soft); margin-bottom:8px; }
+.dv-records ul { list-style:none; padding:0; font-family:'JetBrains Mono',monospace; font-size:12px; }
+.dv-records ul li { padding:3px 0; color:var(--ink-soft); border-bottom:1px solid var(--line); }
+.dv-records ul li:last-child { border-bottom:none; }
+.badge.dv-trusted { background:#dcfce7; color:#16a34a; }
+.badge.dv-verified { background:#dbeafe; color:#2563eb; }
+.badge.dv-new { background:#fef3c7; color:#d97706; }
+.badge.dv-review { background:#fee2e2; color:#dc2626; }
+.dv-already { background:#dcfce7; border:1px solid #86efac; border-radius:7px; padding:10px 14px; font-size:12.5px; color:#166534; margin-bottom:14px; }
+.dv-record-tabs { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px; }
+.dv-record-tabs button { padding:5px 12px; background:transparent; border:none; border-radius:6px; cursor:pointer; font-weight:600; color:var(--ink-soft); font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.03em; }
+.dv-record-tabs button:hover { background:var(--cream); color:var(--navy-deep); }
+.dv-record-tabs button.active { background:var(--gold); color:var(--navy-deep); }
+.dv-record-card { background:var(--card); border-radius:8px; border:1px solid var(--line); padding:10px 14px; margin-bottom:8px; }
+.dv-record-card .rtype { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--gold); margin-bottom:4px; }
+.dv-record-card .rtype .count { color:var(--ink-soft); font-weight:400; }
+.dv-record-card .rvals { display:flex; flex-wrap:wrap; gap:5px; }
+.dv-record-card .rvals .val { background:var(--cream); padding:3px 9px; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:11.5px; border:1px solid var(--line); word-break:break-all; }
+.dv-record-card .empty { color:var(--ink-soft); font-style:italic; font-size:12.5px; padding:20px 0; }
+.dv-history-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.dv-history-item { padding:4px 12px; background:var(--card); border:1px solid var(--line); border-radius:16px; cursor:pointer; font-size:11.5px; transition:.15s; font-family:'JetBrains Mono',monospace; }
+.dv-history-item:hover { background:var(--gold); border-color:var(--gold); color:var(--navy-deep); }
+</style>
+</head>
+<body>
+
+<div class="shell" id="app">
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">Tyranqué</div>
+      <div class="sub">Business Platform</div>
+    </div>
+    <nav id="nav">
+      <button class="nav-btn active" data-view="auctions"><span class="ic">◆</span> Live Auctions</button>
+      <button class="nav-btn" data-view="clubs"><span class="ic">◎</span> Club Buying</button>
+      <button class="nav-btn" data-view="couriers"><span class="ic">➤</span> Couriers</button>
+      <button class="nav-btn" data-view="gate"><span class="ic">🔒</span> Fee Gate</button>
+
+      <button class="nav-btn" data-view="trust"><span class="ic">✦</span> Trust Score</button>
+      <button class="nav-btn" data-view="verify"><span class="ic">🔐</span> Verify Domain</button>
+      <button class="nav-btn" data-view="shop"><span class="ic">🏪</span> My Shop</button>
+      <button class="nav-btn" data-view="inventory"><span class="ic">📦</span> Inventory</button>
+      <button class="nav-btn" data-view="sourcing"><span class="ic">🧮</span> Sourcing Calc</button>
+      <button class="nav-btn" data-view="cart"><span class="ic">🛒</span> Cart</button>
+      <button class="nav-btn" data-view="property"><span class="ic">🏠</span> Property</button>
+      <button class="nav-btn" data-view="kyc"><span class="ic">🪪</span> KYC Verification</button>
+      <button class="nav-btn" data-view="disputes"><span class="ic">⚖️</span> Disputes</button>
+      <button class="nav-btn" data-view="legalterms"><span class="ic">📜</span> Terms &amp; Compliance</button>
+      <button class="nav-btn" data-view="admin"><span class="ic">▦</span> Admin</button>
+    </nav>
+    <div class="sidebar-foot">
+      Storage: <span class="env">localStorage</span><br />
+      API: <span class="env" id="apiBadge">mock</span>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN ─── -->
+  <div class="main">
+    <div class="topbar">
+      <div class="left">
+        <div class="crumb" id="crumb">Marketplace</div>
+        <h2 id="topbarTitle">Live Auctions</h2>
+      </div>
+      <div class="right">
+        <span id="userGreeting" class="text-sm text-gray" style="font-weight:500;"></span>
+        <div class="cart-chip" id="cartChip">
+          🛒 Cart
+          <span class="count hidden" id="cartCount">0</span>
+        </div>
+        <button id="authActionBtn" class="auth-btn">Sign In</button>
+        <span id="kycTopBadge" class="badge pending" style="cursor:pointer;" title="Click to view KYC status">⚠️ Unverified</span>
+        <div class="trust-chip security-chip" id="securityBadge" title="Click to view the 12-layer security system">
+          <div class="sec-ring" id="secRing"></div>
+          <div>
+            <div class="val" id="secScoreVal">25%</div>
+            <div class="lbl">Security score</div>
+          </div>
+        </div>
+        <div class="trust-chip">
+          <div class="trust-ring" id="topRing"></div>
+          <div>
+            <div class="val" id="topScoreVal">72 / 100</div>
+            <div class="lbl">Trust score</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== VIEWS ===== -->
+
+    <!-- AUCTIONS -->
+    <div class="view active" id="view-auctions">
+      <div class="page-head">
+        <h1>Live Auctions</h1>
+        <p>Real-time bidding across all categories. Bids and countdowns persist to <code class="inline">localStorage</code>.</p>
+      </div>
+      <div class="cat-filter" id="categoryFilter"></div>
+      <div class="grid cols-3" id="auctionGrid"></div>
+    </div>
+
+    <!-- CLUBS -->
+    <div class="view" id="view-clubs">
+      <div class="page-head"><h1>Club Buying</h1><p>Neighbourhoods, churches and offices pool orders to unlock bulk pricing.</p></div>
+      <div class="grid cols-2" id="clubGrid"></div>
+    </div>
+
+    <!-- COURIERS -->
+    <div class="view" id="view-couriers">
+      <div class="page-head"><h1>Hyperlocal Couriers</h1><p>Track an active delivery through its handoff chain.</p></div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Order #TYQ-4471 · Scooter courier</h3>
+          <div class="track-line" id="trackLine"></div>
+          <button class="btn btn-gold sm full" id="advanceBtn" style="margin-top:14px;">Advance to next stage</button>
+        </div>
+        <div class="card">
+          <h3>Courier</h3>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div style="width:52px;height:52px;border-radius:50%;background:var(--navy-deep);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-family:'Cinzel';font-weight:700;">TM</div>
+            <div><div style="font-weight:600;font-size:14px;">Tendai M.</div><div style="font-size:12px;color:var(--ink-soft);">Scooter · Mbare route · 4.9★</div></div>
+          </div>
+          <div style="margin-top:16px;font-size:12.5px;color:var(--ink-soft);">No postal address — courier routed by pin-drop + landmark.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEE GATE -->
+    <div class="view" id="view-gate">
+      <div class="page-head"><h1>Zero-Escrow Fee Gate</h1><p>Buyer and seller settle directly; Tyranqué charges a small fee to reveal delivery details.</p></div>
+      <div class="grid cols-2">
+        <div id="gateCard"></div>
+        <div class="card">
+          <h3>Why this model</h3>
+          <div class="kv" style="border:none;color:var(--ink);"><span>No banking license required</span><span>✓</span></div>
+          <div class="kv" style="border:none;color:var(--ink);"><span>Launch on mobile money instantly</span><span>✓</span></div>
+          <div class="kv" style="border:none;color:var(--ink);"><span>Fee charged regardless of outcome</span><span>✓</span></div>
+          <div class="kv" style="border:none;color:var(--ink);"><span>Trust Score replaces held-funds</span><span>✓</span></div>
+        </div>
+      </div>
+      <div class="card" id="depositCard" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- TRUST SCORE -->
+    <div class="view" id="view-trust">
+      <div class="page-head"><h1>Trust Score</h1><p>0–100 reputation computed from completed deals, response time, and vouches — itself one of the 12 security layers, and fed by several others.</p></div>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="score-hero">
+            <div class="big-ring" id="bigRing" data-v="72"></div>
+            <div><div style="font-weight:700;font-size:16px;">Rudo K.</div><div style="font-size:12.5px;color:var(--ink-soft);">Seller since Mar 2026 · Harare</div><span class="badge open" style="margin-top:8px;display:inline-block;">Good standing</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Score breakdown</h3>
+          <div class="factor"><div class="factor-label"><span>Deals completed on time</span><div class="factor-tags"><button type="button" class="factor-tag" data-layer="3" title="On-Platform Payments Only">L3</button><button type="button" class="factor-tag" data-layer="8" title="Fast Dispute Resolution">L8</button></div></div><div class="fbar"><div style="width:88%"></div></div></div>
+          <div class="factor"><div class="factor-label"><span>Response time</span><div class="factor-tags"><button type="button" class="factor-tag" data-layer="7" title="In-App Messaging Only">L7</button></div></div><div class="fbar"><div style="width:70%"></div></div></div>
+          <div class="factor"><div class="factor-label"><span>Community vouches</span><div class="factor-tags"><button type="button" class="factor-tag" data-layer="6" title="Verified Ratings &amp; Reviews">L6</button><button type="button" class="factor-tag" data-layer="1" title="KYC Identity Verification">L1</button></div></div><div class="fbar"><div style="width:60%"></div></div></div>
+          <div class="factor"><div class="factor-label"><span>Dispute rate (lower better)</span><div class="factor-tags"><button type="button" class="factor-tag" data-layer="8" title="Fast Dispute Resolution">L8</button><button type="button" class="factor-tag" data-layer="9" title="One-Click Report System">L9</button></div></div><div class="fbar"><div style="width:82%"></div></div></div>
+          <button class="btn btn-outline sm" style="margin-top:12px;" id="voucheBtn">+ Vouch for this seller</button>
+          <div class="trust-layers-link"><span>This score also gates <strong>New Seller Limits (L5)</strong> and can reduce the <strong>Seller Deposit (L12)</strong> required.</span><button type="button" class="btn btn-outline sm" id="viewLayersFromTrust">View 12 layers</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERIFY DOMAIN -->
+    <div class="view" id="view-verify">
+      <div class="page-head"><h1>Verify Your Business Domain</h1><p>Check that your business domain is live and looks legitimate — one of the 12 security layers.</p></div>
+      <div class="dev-note"><strong>What this actually checks:</strong> the DNS lookups below hit Google's real public DNS resolver — that part is live. Domain age is <strong>simulated</strong> (no real WHOIS lookup wired up), and the "global propagation" panel is illustrative only — it queries one resolver and mirrors the result, not three independent ones. Passing the domain check proves the domain <strong>exists and looks established</strong>, not that you own or control it. A production version needs an ownership challenge (a TXT record you add, or a confirmation email to that domain) before any Trust Score boost is granted.</div>
+
+      <div class="type-toggle" id="dvTabToggle">
+        <button type="button" class="active" data-dvtab="verify">🔐 Verify</button>
+        <button type="button" data-dvtab="lookup">🔍 Lookup</button>
+      </div>
+
+      <!-- VERIFY TAB -->
+      <div id="dvTab-verify">
+        <div class="card">
+          <div id="dvAlreadyNotice" class="dv-already hidden"></div>
+          <form class="dv-domain-form" id="dvDomainForm">
+            <input type="text" id="dvDomainInput" class="dv-domain-input" placeholder="Enter your business domain (e.g., example.com)" required spellcheck="false">
+            <button type="submit" class="btn btn-gold" id="dvVerifyBtn">🔍 Check Domain</button>
+          </form>
+          <div class="flex gap-2" style="flex-wrap:wrap;margin-top:4px;">
+            <span class="text-sm text-gray">We'll check A, MX, NS and TXT records</span>
+            <span class="badge" style="background:var(--navy-deep);color:var(--gold-soft);">Domain age (simulated)</span>
+          </div>
+          <div class="dv-error" id="dvErrorMsg"></div>
+          <div class="dv-loading" id="dvLoadingIndicator">
+            <div class="dv-spinner"></div>
+            <p class="text-sm text-gray">Checking DNS records...</p>
+          </div>
+          <div id="dvResultsBox"></div>
+          <div id="dvVerifiedBox" class="dv-verified-box hidden">
+            <div class="big-check">✅</div>
+            <h2 style="font-family:'Cinzel',serif;color:var(--success);font-size:18px;">Domain Check Passed</h2>
+            <div class="dv-score-display" id="dvNewTrustScore">77 / 100</div>
+            <div style="margin:12px 0;"><span class="badge dv-trusted" id="dvTrustBadge">⭐ Trusted Seller</span></div>
+            <div class="dv-ownership-note"><strong>What this means:</strong> this domain resolves correctly and isn't brand new. It does not confirm you personally own or control it — treat this Trust Score boost as provisional until a real ownership challenge is added.</div>
+            <div class="dv-records" id="dvVerifiedRecords">
+              <h4>📋 DNS Records Found</h4>
+              <ul id="dvVerifiedRecordsList"></ul>
+            </div>
+          </div>
+          <div id="dvHistoryWrap"></div>
+        </div>
+      </div>
+
+      <!-- LOOKUP TAB -->
+      <div id="dvTab-lookup" class="hidden">
+        <div class="card">
+          <div class="flex justify-between items-center" style="flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <span class="text-sm text-gray">General-purpose DNS lookup — separate from domain verification above, and unlimited use never affects Trust Score.</span>
+            <span class="badge" id="dvUsageBadge" style="background:var(--navy-deep);color:var(--gold-soft);">🔑 10 remaining today</span>
+          </div>
+          <form class="dv-domain-form" id="dvLookupForm">
+            <input type="text" id="dvLookupInput" class="dv-domain-input" placeholder="Enter any domain (e.g., example.com)" spellcheck="false">
+            <button type="submit" class="btn btn-gold" id="dvLookupBtn">🔎 Lookup</button>
+          </form>
+          <div class="dv-error" id="dvLookupError"></div>
+          <div class="dv-loading" id="dvLookupLoading">
+            <div class="dv-spinner"></div>
+            <p class="text-sm text-gray">Querying DNS records...</p>
+          </div>
+          <div id="dvLookupResultsBox"></div>
+        </div>
+        <div class="card" id="dvUpgradeCard" style="margin-top:16px;">
+          <h3>👑 Go Pro</h3>
+          <p class="text-sm text-gray" id="dvUpgradeMsg" style="margin-bottom:12px;">Free plan includes 10 lookups a day. Upgrade for unlimited — $4.99/mo.</p>
+          <div class="dev-note">This is a simulated checkout, same as the rest of this prototype — no real charge is made, no real email is sent, and upgrading never changes your Trust Score. Trust Score is only ever affected by the Domain Verification tab above.</div>
+          <button class="btn btn-gold sm" id="dvShowUpgradeBtn">💳 Upgrade — $4.99/mo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOP -->
+    <div class="view" id="view-shop">
+      <div class="page-head"><h1>My Shop</h1><p>Create and manage your business storefront. Your shop will appear on the map for local buyers.</p></div>
+      <div class="card" id="shopCard">
+        <div id="shopFormContainer">
+          <h3>Create a Shop</h3>
+          <form id="shopForm">
+            <input id="shopName" type="text" placeholder="Shop name" required />
+            <textarea id="shopDescription" placeholder="Description" rows="3"></textarea>
+            <button type="submit" class="btn btn-gold full">Create Shop</button>
+            <p class="text-sm text-gray">We'll use your device location to place your shop on the map.</p>
+            <p id="shopStatus" class="text-sm hidden"></p>
+          </form>
+        </div>
+        <div id="shopInfoContainer" class="hidden">
+          <h3 id="shopDisplayName" style="font-family:'Cinzel';"></h3>
+          <p id="shopDisplayDesc" class="text-sm text-gray"></p>
+          <p id="shopDisplayLocation" class="text-xs text-gray"></p>
+          <button id="editShopBtn" class="btn btn-outline sm" style="margin-top:12px;">Edit Shop</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="view" id="view-inventory">
+      <div class="page-head"><h1>Inventory</h1><p>Manage the products you sell. Add, edit, or remove items.</p></div>
+      <div class="dev-note">Demo note: "Add to cart" appears here too so you can test checkout without a separate public browse page. In production, buyers add to cart from the storefront view, not from the owner's Inventory screen.</div>
+      <div class="flex justify-between items-center" style="margin-bottom:16px;">
+        <span id="productCount" class="text-sm text-gray">0 products</span>
+        <button id="addProductBtn" class="btn btn-gold sm">+ Add Product</button>
+      </div>
+      <div id="productGrid" class="grid cols-3"></div>
+      <div id="emptyInventory" class="empty hidden"><div class="ic">📦</div><p>No products yet. Add your first item.</p></div>
+      <div id="productLoading" class="text-center py-8 text-gray hidden">Loading products…</div>
+    </div>
+
+    <!-- SOURCING CALCULATOR -->
+    <div class="view" id="view-sourcing">
+      <div class="page-head"><h1>Tyranqué Cart — Sourcing &amp; Landed Cost</h1><p>Paste a supplier link, get tiered pricing, freight comparison, and an estimated ZIMRA landed cost in Harare.</p></div>
+      <div class="dev-note"><strong>Dev note:</strong> this view is a client-side prototype for demo speed only. It mirrors — but does not replace — the real Tyranqué Cart architecture: pricing tiers, freight rate cards, and the supplier allowlist must live server-side (<code class="inline">lib/pricing.ts</code> / <code class="inline">/api/calculate</code>) in a fail-closed design. The allowlist check below is client-side convenience UX; it is not a security control and must be re-enforced on the server.</div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>1. Supplier link &amp; item details</h3>
+          <div style="margin-bottom:12px;">
+            <label style="display:block;font-size:11px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;">Supplier link (1688 / Taobao / Alibaba)</label>
+            <input id="srcLink" type="text" placeholder="https://detail.1688.com/offer/..." style="width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;background:var(--cream);" />
+            <div id="srcLinkWarn" class="link-warn"></div>
+          </div>
+          <div class="src-grid cols-3" style="margin-bottom:12px;">
+            <div><label>Weight (kg)</label><input id="srcWeight" type="number" step="0.1" value="0.5" /></div>
+            <div><label>Qty</label><input id="srcQty" type="number" step="1" min="1" value="1" /></div>
+            <div><label>MOQ</label><input id="srcMoq" type="number" step="1" min="0" value="50" /></div>
+          </div>
+          <div style="margin-bottom:4px;">
+            <label style="display:block;font-size:11px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;">Dimensions (cm) — for volumetric weight</label>
+            <div class="src-grid cols-3">
+              <div><input id="srcLength" type="number" step="0.1" placeholder="L" /></div>
+              <div><input id="srcWidth" type="number" step="0.1" placeholder="W" /></div>
+              <div><input id="srcHeight" type="number" step="0.1" placeholder="H" /></div>
+            </div>
+          </div>
+          <div id="srcMoqBanner" class="badge" style="margin-top:12px;display:inline-block;"></div>
+
+          <h3 style="margin-top:20px;">Tiered pricing</h3>
+          <div id="srcTierList"></div>
+
+          <h3 style="margin-top:20px;">2. Freight partner</h3>
+          <div id="srcFreightPartners"></div>
+
+          <h3 style="margin-top:20px;">3. ZIMRA duty &amp; VAT inputs</h3>
+          <div class="src-grid cols-3">
+            <div><label>HS Code</label><input id="srcHsCode" type="text" placeholder="e.g. 8517.12" /></div>
+            <div><label>Duty %</label><input id="srcDutyPct" type="number" step="0.1" value="25" /></div>
+            <div><label>VAT %</label><input id="srcVatPct" type="number" step="0.1" value="15" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Estimate breakdown</h3>
+          <div class="kv"><span>Chargeable weight</span><span id="srcChargeWeight" class="mono">0.00kg</span></div>
+          <div class="kv"><span>Product cost</span><span id="srcProductCost" class="mono">$0.00</span></div>
+          <div class="kv"><span>Freight</span><span id="srcFreightCost" class="mono">$0.00</span></div>
+          <div class="zimra-box" style="margin:14px 0;">
+            <div class="kv" style="border:none;"><span>Insurance (1%)</span><span id="srcInsurance" class="mono">$0.00</span></div>
+            <div class="kv" style="border-bottom:1px dashed #d8c586;"><span>CIF value</span><span id="srcCif" class="mono" style="font-weight:700;">$0.00</span></div>
+            <div class="kv" style="border:none;"><span id="srcDutyLbl">Duty</span><span id="srcDuty" class="mono">$0.00</span></div>
+            <div class="kv" style="border:none;"><span id="srcVatLbl">VAT</span><span id="srcVat" class="mono">$0.00</span></div>
+            <div class="kv" style="border-top:1px solid #d8c586;font-weight:700;"><span>ZIMRA total</span><span id="srcZimraTotal" class="mono">$0.00</span></div>
+          </div>
+          <div class="landed-total"><span class="lbl">Total landed in Harare</span><span class="val" id="srcLandedTotal">$0.00</span></div>
+
+          <div class="flex gap-2" style="margin-top:14px;">
+            <button id="srcAddLineBtn" class="btn btn-gold full">+ Add to sourcing quote</button>
+            <button id="srcWhatsappBtn" class="btn btn-outline sm" style="white-space:nowrap;">💬 Export</button>
+          </div>
+
+          <h3 style="margin-top:22px;">Sourcing quote (<span id="srcQuoteCount">0</span> items)</h3>
+          <div id="srcQuoteLines"></div>
+          <div id="srcQuoteEmpty" class="empty hidden"><div class="ic">🧮</div><p>No items added yet.</p></div>
+          <div class="kv" style="border-top:1px solid var(--line);margin-top:6px;padding-top:12px;">
+            <span style="font-weight:600;">Quote total (landed)</span>
+            <span style="font-weight:700;" id="srcQuoteGrandTotal">$0.00</span>
+          </div>
+          <p class="text-sm text-gray" style="margin-top:10px;">Duty/VAT figures are estimates only, not a ZIMRA quotation. Converting a quote into a real cart order needs a backend endpoint — see dev note above.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART -->
+    <div class="view" id="view-cart">
+      <div class="page-head"><h1>Cart &amp; Payment Proof</h1><p>Review your cart, then upload proof of payment (EcoCash, Paynow, bank transfer, cash) for the seller to confirm.</p></div>
+      <div class="off-platform-warning"><span class="opw-icon">⚠️</span><div><strong>Never pay outside Tyranqué.</strong><span>If a seller asks you to move to WhatsApp, or pay to a different account/number than what's shown here, stop — it's the #1 way buyers get scammed. Report it from the seller's profile.</span></div></div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Cart items</h3>
+          <div id="cartItems"></div>
+          <div id="cartEmpty" class="empty hidden"><div class="ic">🛒</div><p>Your cart is empty. Add products from Inventory.</p></div>
+          <div class="kv" style="border-top:1px solid var(--line);margin-top:6px;padding-top:12px;">
+            <span style="font-weight:600;">Subtotal</span>
+            <span style="font-weight:700;" id="cartTotal">$0.00</span>
+          </div>
+          <div class="kv"><span class="text-sm text-gray">Platform commission (10%, illustrative)</span><span class="text-sm text-gray" id="cartCommission">$0.00</span></div>
+        </div>
+        <div class="card">
+          <h3>Upload payment proof</h3>
+          <form id="paymentProofForm">
+            <select id="paymentMethod" required>
+              <option value="">Select payment method</option>
+              <option value="ecocash">EcoCash</option>
+              <option value="paynow">Paynow</option>
+              <option value="bank_transfer">Bank Transfer</option>
+              <option value="cash">Cash on delivery</option>
+            </select>
+            <input id="paymentRef" type="text" placeholder="Transaction reference (optional)" />
+            <div class="upload-zone">
+              <input id="paymentProofFile" type="file" accept="image/*,.pdf" required style="border:none;padding:0;" />
+              <div style="margin-top:4px;">Screenshot or PDF of your payment confirmation</div>
+            </div>
+            <textarea id="paymentNotes" placeholder="Notes for seller (optional)" rows="2"></textarea>
+            <button type="submit" class="btn btn-gold full">Submit Payment Proof</button>
+            <p id="paymentProofStatus" class="text-sm hidden"></p>
+          </form>
+          <div id="proofHistory" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROPERTY -->
+    <div class="view" id="view-property">
+      <div class="page-head"><h1>Property</h1><p>Buy and sell houses, land, and commercial property directly with other people on the platform.</p></div>
+      <div class="dev-note">Property is high-value and rarely settled in one click, so this isn't "add to cart" — buyers express interest with their contact details, and the seller follows up directly. No escrow or title-transfer handling happens here; that stays exactly as off-platform as it is today, this just replaces the WhatsApp screenshot with a proper listing.</div>
+      <div class="type-toggle" id="propertyTabToggle">
+        <button type="button" class="active" data-ptab="browse">🏘️ Browse</button>
+        <button type="button" data-ptab="mine">📋 My Listings</button>
+        <button type="button" data-ptab="inquiries">✉️ Inquiries</button>
+      </div>
+      <div id="propertyTab-browse">
+        <div class="flex justify-between items-center" style="margin-bottom:16px;"><span id="propertyCount" class="text-sm text-gray">0 listings</span></div>
+        <div id="propertyGrid" class="grid cols-3"></div>
+        <div id="emptyProperty" class="empty hidden"><div class="ic">🏠</div><p>No properties listed yet.</p></div>
+        <div id="propertyLoading" class="text-center py-8 text-gray hidden">Loading listings…</div>
+      </div>
+      <div id="propertyTab-mine" class="hidden">
+        <div class="flex justify-between items-center" style="margin-bottom:16px;">
+          <span id="myPropertyCount" class="text-sm text-gray">0 listings</span>
+          <button id="addPropertyBtn" class="btn btn-gold sm">+ List a Property</button>
+        </div>
+        <div id="myPropertyGrid" class="grid cols-3"></div>
+        <div id="emptyMyProperty" class="empty hidden"><div class="ic">🏠</div><p>You haven't listed any property yet.</p></div>
+      </div>
+      <div id="propertyTab-inquiries" class="hidden">
+        <div class="card"><h3>Inquiries you've received</h3><div id="inquiriesReceived"></div></div>
+        <div class="card"><h3>Inquiries you've sent</h3><div id="inquiriesSent"></div></div>
+      </div>
+    </div>
+
+    <!-- KYC VERIFICATION -->
+    <div class="view" id="view-kyc">
+      <div class="page-head"><h1>🪪 Seller Verification (KYC)</h1><p>Complete verification to sell on Tyranqué. This is separate from Domain Verification — that checks your business's DNS, this checks your identity as a seller.</p></div>
+      <div class="dev-note">This is a prototype identity-check form, not a real KYC provider. In production, ID documents need real verification (a service like Smile Identity or Onfido) and secure, access-controlled storage — not plain fields in browser localStorage as they are here.</div>
+      <div class="card">
+        <h3>Your Verification Status</h3>
+        <div id="kycStatusDisplay"></div>
+        <button class="btn btn-gold full mt-2" id="startKycBtn">Start Verification</button>
+      </div>
+      <div class="card">
+        <h3>📋 Required Information</h3>
+        <div class="kv"><span>🪪 Government-issued ID</span><span>Required</span></div>
+        <div class="kv"><span>🏢 Business name (if applicable)</span><span>Optional</span></div>
+        <div class="kv"><span>📧 Tax ID / VAT Number</span><span>Required</span></div>
+        <div class="kv"><span>📞 Business phone number</span><span>Required</span></div>
+        <div class="kv"><span>📍 Physical business address</span><span>Required</span></div>
+      </div>
+    </div>
+
+    <!-- DISPUTES -->
+    <div class="view" id="view-disputes">
+      <div class="page-head"><h1>⚖️ Dispute Resolution</h1><p>Buyer or seller in a deal that went wrong? File it here — Tyranqué mediates and aims to resolve within 72 hours.</p></div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Open a Dispute</h3>
+          <form id="disputeForm">
+            <input id="disputeReference" type="text" placeholder="Order reference, payment reference, or seller's shop name" required>
+            <select id="disputeReason" required>
+              <option value="">Select reason</option>
+              <option value="item_not_received">Item not received</option>
+              <option value="item_not_as_described">Item not as described</option>
+              <option value="counterfeit">Counterfeit item</option>
+              <option value="payment_dispute">Payment dispute</option>
+              <option value="other">Other</option>
+            </select>
+            <textarea id="disputeDescription" placeholder="Describe the issue in detail..." rows="3" required></textarea>
+            <button type="submit" class="btn btn-gold full">File Dispute</button>
+            <p id="disputeStatus" class="text-sm hidden"></p>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Your Disputes</h3>
+          <div id="disputeList"></div>
+        </div>
+      </div>
+      <div class="card mt-2">
+        <h3>⚖️ Dispute Resolution Process</h3>
+        <div class="kv"><span>1. File a dispute</span><span>⏱️ Anytime after a deal</span></div>
+        <div class="kv"><span>2. Mediation period</span><span>⏱️ Up to 72 hours</span></div>
+        <div class="kv"><span>3. Decision</span><span>✅ Refund, replacement, or rejected</span></div>
+      </div>
+    </div>
+
+    <!-- TERMS & COMPLIANCE -->
+    <div class="view" id="view-legalterms">
+      <div class="page-head"><h1>📜 Terms of Service &amp; Compliance</h1><p>Transparent terms that protect both buyers and sellers.</p></div>
+      <div class="card">
+        <h3>📋 Terms of Service</h3>
+        <div class="terms-box" id="termsContent">
+          <h4>1. Introduction</h4>
+          <p>Tyranqué operates as a verified marketplace connecting buyers and sellers in Zimbabwe and the SADC region. By using this platform, you agree to these terms.</p>
+          <h4>2. Seller Verification (KYC)</h4>
+          <p>Sellers are encouraged to complete identity verification before listing products. Unverified sellers' listings are flagged accordingly and buyers are warned before purchasing from them.</p>
+          <h4>3. Fees</h4>
+          <p>Tyranqué's live fee mechanism is the $1.50 Zero-Escrow Fee Gate charge to unlock delivery details — see the Fee Gate tab. A commission model (shown as a line item at checkout) is illustrated here as a prototype of a future revenue stream, not yet a live charge.</p>
+          <h4>4. Dispute Resolution</h4>
+          <p>Disputes are reviewed by Tyranqué as a neutral mediator, aiming for resolution within 72 hours. This is a manually-operated process today, not an automated one.</p>
+          <h4>5. Data Protection</h4>
+          <p>Identity and business information submitted for verification is stored for the purpose of seller verification and is not shared except as required by law.</p>
+          <h4>6. Liability</h4>
+          <p>Tyranqué provides verification and dispute resolution tools to reduce risk, but is not liable for the quality, safety, or legality of items listed by sellers.</p>
+        </div>
+        <div class="flex items-center gap-2 mt-2">
+          <input type="checkbox" id="acceptTerms">
+          <label for="acceptTerms" class="text-sm">I have read and accept the Terms of Service</label>
+        </div>
+        <button class="btn btn-gold full mt-2" id="acceptTermsBtn">Accept Terms &amp; Continue</button>
+        <p id="termsStatus" class="text-sm hidden"></p>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="view" id="view-admin">
+      <div class="page-head"><h1>Admin</h1><p>State inspector, KYC review, dispute resolution, and demo reset.</p></div>
+      <div class="dev-note">This panel reads from <code class="inline">localStorage</code> and the mock API state. Use "Reset demo data" to restore defaults. In production, KYC review and dispute resolution are staff-only tools with an audit trail — here they're one click, for demo speed.</div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Pending KYC Reviews</h3>
+          <div id="pendingKycList"></div>
+        </div>
+        <div class="card">
+          <h3>Open Disputes</h3>
+          <div id="openDisputesList"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <h3>Raw state</h3>
+        <pre id="stateDump" class="mono" style="font-size:11.5px;background:var(--cream);padding:14px;border-radius:8px;overflow:auto;max-height:340px;"></pre>
+        <button class="btn btn-outline sm" id="resetBtn" style="margin-top:12px;">Reset demo data</button>
+      </div>
+    </div>
+
+    <footer class="app-footer"><p>&copy; 2026 TYRAN QUE ENTERPRISES PRIVATE BUSINESS CORPORATION. All Rights Reserved.</p></footer>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Sign In -->
+<div id="loginModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeLoginModal">&times;</button>
+    <h2>Sign In</h2>
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email" required />
+      <input id="loginPassword" type="password" placeholder="Password" required />
+      <button type="submit" class="btn btn-gold full">Sign In</button>
+      <p id="loginStatus" class="text-sm hidden"></p>
+      <p class="text-sm text-gray text-center">Don't have an account? <a href="#" id="switchToSignup" style="color:var(--gold);font-weight:600;">Sign up</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Sign Up -->
+<div id="signupModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeSignupModal">&times;</button>
+    <h2>Create Account</h2>
+    <form id="signupForm">
+      <input id="signupName" type="text" placeholder="Full name" required />
+      <input id="signupEmail" type="email" placeholder="Email" required />
+      <input id="signupPassword" type="password" placeholder="Password (min 6 chars)" required minlength="6" />
+      <input id="signupConfirm" type="password" placeholder="Confirm password" required />
+      <button type="submit" class="btn btn-gold full">Sign Up</button>
+      <p id="signupStatus" class="text-sm hidden"></p>
+      <p class="text-sm text-gray text-center">Already have an account? <a href="#" id="switchToLogin" style="color:var(--gold);font-weight:600;">Sign in</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div id="productModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeProductModal">&times;</button>
+    <h2 id="productModalTitle">Add Product</h2>
+    <p class="text-sm text-gray" id="productModalSub">Fill in the details below.</p>
+    <form id="productForm">
+      <input type="hidden" id="productEditId" value="" />
+      <input id="productName" type="text" placeholder="Product name" required />
+      <textarea id="productDescription" placeholder="Description" rows="2"></textarea>
+      <div class="flex gap-2">
+        <input id="productPrice" type="number" step="0.01" placeholder="Price ($)" required style="flex:1;" />
+        <input id="productStock" type="number" step="1" placeholder="Stock" required style="flex:1;" />
+      </div>
+      <input id="productCategory" type="text" placeholder="Category (e.g. Electronics)" required />
+      <input id="productImage" type="url" placeholder="Image URL (optional)" />
+      <button type="submit" class="btn btn-gold full">Save Product</button>
+      <p id="productFormStatus" class="text-sm hidden"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Delete Product -->
+<div id="deleteModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeDeleteModal">&times;</button>
+    <h2>Delete Product</h2>
+    <p class="text-sm text-gray">Are you sure you want to delete <strong id="deleteProductName"></strong>? This action cannot be undone.</p>
+    <div class="flex gap-2" style="margin-top:16px;">
+      <button id="cancelDeleteBtn" class="btn btn-outline" style="flex:1;">Cancel</button>
+      <button id="confirmDeleteBtn" class="btn btn-danger" style="flex:1;">Delete</button>
+    </div>
+    <p id="deleteStatus" class="text-sm hidden"></p>
+  </div>
+</div>
+
+<!-- Security Modal -->
+<div id="securityModal" class="modal-overlay">
+  <div class="modal-box wide">
+    <button class="modal-close" id="closeSecurityModal">&times;</button>
+    <h2>The 12-Layer Security System</h2>
+    <div class="sec-summary">
+      <div class="sec-summary-ring" id="secSummaryRing" data-v="25%"></div>
+      <div class="sec-summary-copy"><strong id="secSummaryTitle">3 of 12 layers live in this demo</strong><span id="secSummarySub">The rest are designed and scoped for build — this score reflects what's actually running today, not the target state.</span></div>
+    </div>
+    <div class="sec-legend">
+      <span><span class="sec-dot live"></span> Live in demo</span>
+      <span><span class="sec-dot partial"></span> Partially built</span>
+      <span><span class="sec-dot planned"></span> Designed, not yet built</span>
+      <span><span style="width:8px;height:8px;border-radius:50%;display:inline-block;border:2px solid #c9a84c;"></span> Connects to Trust Score</span>
+    </div>
+    <div class="sec-layers" id="secLayerList"></div>
+  </div>
+</div>
+
+<!-- Property Modal -->
+<div id="propertyModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closePropertyModal">&times;</button>
+    <h2 id="propertyModalTitle">List a Property</h2>
+    <p class="text-sm text-gray" id="propertyModalSub">Fill in the details below.</p>
+    <form id="propertyForm">
+      <input type="hidden" id="propertyEditId" value="" />
+      <input id="propertyTitle" type="text" placeholder="Listing title (e.g. 3-bed house in Borrowdale)" required />
+      <select id="propertyType" required>
+        <option value="house">House</option>
+        <option value="apartment">Apartment / Flat</option>
+        <option value="land">Vacant Land / Stand</option>
+        <option value="commercial">Commercial</option>
+      </select>
+      <input id="propertyLocation" type="text" placeholder="Location / suburb (e.g. Borrowdale, Harare)" required />
+      <input id="propertyPrice" type="number" step="0.01" placeholder="Price ($)" required />
+      <div class="flex gap-2">
+        <input id="propertyBedrooms" type="number" step="1" min="0" placeholder="Bedrooms" style="flex:1;" />
+        <input id="propertyBathrooms" type="number" step="1" min="0" placeholder="Bathrooms" style="flex:1;" />
+        <input id="propertySqm" type="number" step="1" min="0" placeholder="Size (sqm)" style="flex:1;" />
+      </div>
+      <input id="propertyTitleDeed" type="text" placeholder="Title deed / stand number (optional, not shown publicly)" />
+      <input id="propertyImage" type="url" placeholder="Image URL (optional)" />
+      <textarea id="propertyDescription" placeholder="Description" rows="3"></textarea>
+      <button type="submit" class="btn btn-gold full">Save Listing</button>
+      <p id="propertyFormStatus" class="text-sm hidden"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Inquiry Modal -->
+<div id="inquiryModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeInquiryModal">&times;</button>
+    <h2>Express Interest</h2>
+    <p class="text-sm text-gray" id="inquiryModalSub">Your contact details go straight to the seller.</p>
+    <form id="inquiryForm">
+      <input type="hidden" id="inquiryPropertyId" value="" />
+      <input id="inquiryName" type="text" placeholder="Your full name" required />
+      <input id="inquiryPhone" type="tel" placeholder="Your phone number" required />
+      <textarea id="inquiryMessage" placeholder="Message to the seller (optional)" rows="3"></textarea>
+      <button type="submit" class="btn btn-gold full">Send Interest</button>
+      <p id="inquiryFormStatus" class="text-sm hidden"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Delete Property -->
+<div id="deletePropertyModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeDeletePropertyModal">&times;</button>
+    <h2>Delete Listing</h2>
+    <p class="text-sm text-gray">Are you sure you want to delete <strong id="deletePropertyName"></strong>? This action cannot be undone.</p>
+    <div class="flex gap-2" style="margin-top:16px;">
+      <button id="cancelDeletePropertyBtn" class="btn btn-outline" style="flex:1;">Cancel</button>
+      <button id="confirmDeletePropertyBtn" class="btn btn-danger" style="flex:1;">Delete</button>
+    </div>
+    <p id="deletePropertyStatus" class="text-sm hidden"></p>
+  </div>
+</div>
+
+<!-- DNS Pro Upgrade Modal -->
+<div id="dvUpgradeModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeDvUpgradeModal">&times;</button>
+    <h2>💳 Upgrade to Pro</h2>
+    <p class="text-sm text-gray">Unlimited DNS lookups — $4.99/mo.</p>
+    <div class="dev-note">Simulated checkout. No real charge occurs, no real confirmation email is sent, and this never touches your Trust Score.</div>
+    <div class="type-toggle" id="dvPayMethodToggle">
+      <button type="button" class="active" data-paymethod="ecocash">📱 EcoCash</button>
+      <button type="button" data-paymethod="paynow">🏦 Paynow</button>
+      <button type="button" data-paymethod="card">💳 Card</button>
+    </div>
+    <form id="dvPayForm">
+      <input type="text" id="dvPayDetail" placeholder="Phone number, email, or card number" required>
+      <button type="submit" class="btn btn-gold full" id="dvPayBtn">⚡ Pay $4.99 (simulated)</button>
+      <p id="dvPayStatus" class="text-sm hidden"></p>
+    </form>
+  </div>
+</div>
+
+<!-- KYC Verification Modal -->
+<div id="kycModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeKycModal">&times;</button>
+    <h2>🪪 Seller Verification</h2>
+    <p class="text-sm text-gray">This is a prototype form — see the dev-note on the KYC Verification page for what a real version needs.</p>
+    <form id="kycForm">
+      <input id="kycFullName" type="text" placeholder="Full legal name" required>
+      <select id="kycIdType" required>
+        <option value="">Select ID type</option>
+        <option value="passport">Passport</option>
+        <option value="national_id">National ID</option>
+        <option value="drivers_license">Driver's License</option>
+      </select>
+      <input id="kycIdNumber" type="text" placeholder="Government ID number" required>
+      <input id="kycBusiness" type="text" placeholder="Business name (if applicable)">
+      <input id="kycTaxId" type="text" placeholder="Tax ID / VAT number" required>
+      <input id="kycPhone" type="tel" placeholder="Business phone number" required>
+      <input id="kycAddress" type="text" placeholder="Physical business address" required>
+      <div class="flex items-center gap-2">
+        <input type="checkbox" id="kycConsent" required>
+        <label for="kycConsent" class="text-sm">I consent to this information being stored for seller verification purposes.</label>
+      </div>
+      <button type="submit" class="btn btn-gold full">Submit for Review</button>
+      <p id="kycStatus" class="text-sm hidden"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// CONFIG
+// ============================================================
+const API_BASE = 'https://your-backend.onrender.com';
+const STORE_KEY = 'tyranque_prototype_state_v1';
+const MOCK_MODE = true;
+
+// ============================================================
+// CATEGORY DEFINITIONS
+// ============================================================
+const CATEGORIES = {
+  all: { label: 'All', icon: '◆', color: '#4B5A73' },
+  vehicles: { label: 'Vehicles', icon: '🚗', color: '#2B6B8F' },
+  electronics: { label: 'Electronics', icon: '💻', color: '#4A7B9D' },
+  property: { label: 'Property', icon: '🏠', color: '#8B6B4D' },
+  fashion: { label: 'Fashion', icon: '👗', color: '#A85A7A' },
+  home: { label: 'Home & Garden', icon: '🏡', color: '#6B8F5A' },
+  art: { label: 'Art & Collectibles', icon: '🎨', color: '#9A7B4D' },
+  industrial: { label: 'Industrial', icon: '🏭', color: '#5A6B7A' },
+  food: { label: 'Food & Grocery', icon: '🍲', color: '#B58A4A' },
+};
+const CATEGORY_KEYS = Object.keys(CATEGORIES).filter(k => k !== 'all');
+
+function getCategoryColor(catKey) { return CATEGORIES[catKey] ? CATEGORIES[catKey].color : '#4B5A73'; }
+function getCategoryIcon(catKey) { return CATEGORIES[catKey] ? CATEGORIES[catKey].icon : '📦'; }
+function getCategoryLabel(catKey) { return CATEGORIES[catKey] ? CATEGORIES[catKey].label : catKey; }
+
+// ============================================================
+// STATE
+// ============================================================
+function defaultState() {
+  return {
+    trustScore: 72,
+    vouches: 18,
+    auctions: [
+      { id: 'a1', title: 'Solar Panel Kit 100W', icon: '☀️', current: 145, minIncrement: 5, bidder: 'M. Chikwanha',
+        endsAt: Date.now() + 1000 * 60 * 7, category: 'electronics' },
+      { id: 'a2', title: 'Refurbished iPhone 11', icon: '📱', current: 210, minIncrement: 10, bidder: 'T. Moyo',
+        endsAt: Date.now() + 1000 * 60 * 3, category: 'electronics' },
+      { id: 'a3', title: 'Steel Water Tank 500L', icon: '🛢️', current: 88, minIncrement: 5, bidder: 'S. Ndlovu',
+        endsAt: Date.now() + 1000 * 60 * 12, category: 'home' },
+      { id: 'a4', title: 'Toyota Hilux 2018 4x4', icon: '🚗', current: 12500, minIncrement: 200, bidder: 'R. Moyo',
+        endsAt: Date.now() + 1000 * 60 * 45, category: 'vehicles' },
+      { id: 'a5', title: '3-Bedroom House in Borrowdale', icon: '🏠', current: 89500, minIncrement: 1000, bidder: 'L. Ncube',
+        endsAt: Date.now() + 1000 * 60 * 120, category: 'property' },
+      { id: 'a6', title: 'Vintage Rolex Oyster Perpetual', icon: '⌚', current: 3400, minIncrement: 50, bidder: 'P. Chikwati',
+        endsAt: Date.now() + 1000 * 60 * 25, category: 'art' },
+      { id: 'a7', title: 'Commercial Fridge 600L', icon: '🧊', current: 720, minIncrement: 20, bidder: 'T. Gumbo',
+        endsAt: Date.now() + 1000 * 60 * 18, category: 'industrial' },
+      { id: 'a8', title: 'Designer Handbag - Gucci', icon: '👛', current: 180, minIncrement: 10, bidder: 'S. Moyo',
+        endsAt: Date.now() + 1000 * 60 * 8, category: 'fashion' },
+      { id: 'a9', title: 'Organic Maize Meal 10kg', icon: '🌽', current: 12, minIncrement: 1, bidder: 'M. Zvobgo',
+        endsAt: Date.now() + 1000 * 60 * 5, category: 'food' },
+    ],
+    clubs: [
+      { id: 'c1', title: 'Bulk Maize Meal — Mbare Ward 3', members: 14, target: 20, unitPrice: 8.50, bulkPrice: 6.20 },
+      { id: 'c2', title: 'School Uniforms — St. Peter\'s Parents', members: 27, target: 30, unitPrice: 22,
+      bulkPrice: 17.50 },
+    ],
+    courierStage: 0,
+    gateUnlocked: false,
+    sellerDeposit: { enabled: false, amount: 10 },
+    sourcingQuote: [],
+    selectedCategory: 'all',
+    mockUsers: [],
+    mockShops: [],
+    mockProducts: [],
+    mockCarts: {},
+    mockProofs: {},
+    mockProperties: [],
+    mockPropertyInquiries: [],
+    domainVerification: null, // {domain, verified, boostApplied, verifiedAt}
+    dnsLookupHistory: [], // [{domain, timestamp}] most recent first, capped at 8
+    dnsPlan: 'free', // 'free' | 'pro' — governs the Lookup tab's daily quota only, never Trust Score
+    dnsUsage: [], // [{date: 'YYYY-MM-DD'}] one entry per free-tier lookup, for the daily cap
+    disputes: [], // [{id, buyerEmail, sellerEmail, reference, reason, description, status, createdAt, resolvedAt, resolution}]
+    platformRevenue: 0, // sum of 10% commission on submitted payment proofs — see dev-note in Cart
+    nextMockId: 1,
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) throw new Error('none');
+    const parsed = JSON.parse(raw);
+    if (!parsed.sellerDeposit) parsed.sellerDeposit = { enabled: false, amount: 10 };
+    if (!parsed.mockUsers) parsed.mockUsers = [];
+    if (!parsed.mockShops) parsed.mockShops = [];
+    if (!parsed.mockProducts) parsed.mockProducts = [];
+    if (!parsed.mockCarts) parsed.mockCarts = {};
+    if (!parsed.mockProofs) parsed.mockProofs = {};
+    if (!parsed.mockProperties) parsed.mockProperties = [];
+    if (!parsed.mockPropertyInquiries) parsed.mockPropertyInquiries = [];
+    if (!('domainVerification' in parsed)) parsed.domainVerification = null;
+    if (!parsed.dnsLookupHistory) parsed.dnsLookupHistory = [];
+    if (!parsed.dnsPlan) parsed.dnsPlan = 'free';
+    if (!parsed.dnsUsage) parsed.dnsUsage = [];
+    if (!parsed.nextMockId) parsed.nextMockId = 1;
+    if (!parsed.selectedCategory) parsed.selectedCategory = 'all';
+    if (!parsed.disputes) parsed.disputes = [];
+    if (typeof parsed.platformRevenue !== 'number') parsed.platformRevenue = 0;
+    (parsed.mockUsers || []).forEach(u => {
+      if (!u.kyc) u.kyc = { status: 'unverified', submitted: null, decided: null, fullName: '', idNumber: '', idType: '', business: '', taxId: '', phone: '', address: '' };
+      if (typeof u.termsAccepted !== 'boolean') u.termsAccepted = false;
+    });
+    parsed.auctions.forEach(a => { if (!a.category) a.category = 'electronics'; });
+    return parsed;
+  } catch (e) {
+    const s = defaultState();
+    localStorage.setItem(STORE_KEY, JSON.stringify(s));
+    return s;
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  renderAdmin();
+}
+
+let state = loadState();
+let currentShop = null;
+let products = [];
+let deleteTargetId = null;
+let cart = [];
+let paymentProofs = [];
+
+// ============================================================
+// HELPERS
+// ============================================================
+function getToken() { return localStorage.getItem('token'); }
+
+function setToken(t) { if (t) localStorage.setItem('token', t);
+  else localStorage.removeItem('token'); }
+
+function toast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '');
+  t.classList.add('show');
+  clearTimeout(toast._h);
+  toast._h = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function showStatus(el, msg, isError = false) {
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  el.style.color = isError ? 'var(--danger)' : 'var(--success)';
+}
+
+async function apiFetch(endpoint, options = {}) {
+  if (MOCK_MODE) return mockApiFetch(endpoint, options);
+  const token = getToken();
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(token && { 'Authorization': 'Bearer ' + token }),
+    ...options.headers,
+  };
+  if (options.body instanceof FormData) delete headers['Content-Type'];
+  const res = await fetch(API_BASE + endpoint, { ...options, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || data.error || 'Request failed');
+  return data;
+}
+
+// ============================================================
+// MOCK BACKEND
+// ============================================================
+function genMockId() { return String(state.nextMockId++); }
+
+function mockToken(user) {
+  const header = btoa(JSON.stringify({ alg: 'mock', typ: 'JWT' }));
+  const payload = btoa(JSON.stringify({ name: user.name, email: user.email }));
+  return `${header}.${payload}.mocksig`;
+}
+
+function currentMockEmail() {
+  const token = getToken();
+  if (!token) return null;
+  try { return JSON.parse(atob(token.split('.')[1])).email; } catch (e) { return null; }
+}
+
+function ensureCartFor(email) { if (!state.mockCarts[email]) state.mockCarts[email] = []; return state.mockCarts[email]; }
+
+function ensureProofsFor(email) { if (!state.mockProofs[email]) state.mockProofs[email] = []; return state.mockProofs[
+  email]; }
+
+async function mockApiFetch(endpoint, options = {}) {
+  await new Promise(r => setTimeout(r, 200));
+  const method = (options.method || 'GET').toUpperCase();
+  const body = options.body instanceof FormData ? options.body :
+    (typeof options.body === 'string' ? JSON.parse(options.body) : {});
+
+  if (endpoint === '/api/auth/register' && method === 'POST') {
+    if (state.mockUsers.some(u => u.email.toLowerCase() === String(body.email || '').toLowerCase())) {
+      throw new Error('An account with that email already exists.');
+    }
+    if (!body.name || !body.email || !body.password) throw new Error('Name, email and password are required.');
+    state.mockUsers.push({ id: genMockId(), name: body.name, email: body.email, password: body.password,
+      kyc: { status: 'unverified', submitted: null, decided: null, fullName: '', idNumber: '', idType: '', business: '', taxId: '', phone: '', address: '' },
+      termsAccepted: false });
+    saveState();
+    return { message: 'Account created.' };
+  }
+  if (endpoint === '/api/auth/login' && method === 'POST') {
+    const user = state.mockUsers.find(u => u.email.toLowerCase() === String(body.email || '').toLowerCase() &&
+      u.password === body.password);
+    if (!user) throw new Error('Invalid email or password.');
+    return { token: mockToken(user) };
+  }
+  if (endpoint === '/api/properties' && method === 'GET') {
+    return state.mockProperties;
+  }
+
+  const email = currentMockEmail();
+  if (!email && endpoint !== '/api/auth/login' && endpoint !== '/api/auth/register') {
+    throw new Error('Not authenticated.');
+  }
+
+  // Property
+  if (endpoint === '/api/properties/mine' && method === 'GET') {
+    return state.mockProperties.filter(p => p.ownerEmail === email);
+  }
+  if (endpoint === '/api/properties' && method === 'POST') {
+    const property = { id: genMockId(), ownerEmail: email, title: body.title, type: body.type,
+      location: body.location, price: body.price, bedrooms: body.bedrooms, bathrooms: body.bathrooms,
+      sqm: body.sqm, titleDeed: body.titleDeed, image: body.image, description: body.description,
+      createdAt: new Date().toISOString() };
+    state.mockProperties.push(property);
+    saveState();
+    return property;
+  }
+  const propertyMatch = endpoint.match(/^\/api\/properties\/([^/]+)$/);
+  if (propertyMatch && method === 'PUT') {
+    const p = state.mockProperties.find(x => String(x.id) === String(propertyMatch[1]));
+    if (!p) throw new Error('Listing not found.');
+    if (p.ownerEmail !== email) throw new Error('You can only edit your own listings.');
+    Object.assign(p, { title: body.title, type: body.type, location: body.location, price: body.price,
+      bedrooms: body.bedrooms, bathrooms: body.bathrooms, sqm: body.sqm, titleDeed: body.titleDeed,
+      image: body.image, description: body.description });
+    saveState();
+    return p;
+  }
+  if (propertyMatch && method === 'DELETE') {
+    const p = state.mockProperties.find(x => String(x.id) === String(propertyMatch[1]));
+    if (!p) throw new Error('Listing not found.');
+    if (p.ownerEmail !== email) throw new Error('You can only delete your own listings.');
+    state.mockProperties = state.mockProperties.filter(x => String(x.id) !== String(propertyMatch[1]));
+    state.mockPropertyInquiries = state.mockPropertyInquiries.filter(i => String(i.propertyId) !== String(propertyMatch[
+      1]));
+    saveState();
+    return { success: true };
+  }
+  const inquireMatch = endpoint.match(/^\/api\/properties\/([^/]+)\/inquire$/);
+  if (inquireMatch && method === 'POST') {
+    const property = state.mockProperties.find(x => String(x.id) === String(inquireMatch[1]));
+    if (!property) throw new Error('Listing not found.');
+    if (property.ownerEmail === email) throw new Error("You can't express interest in your own listing.");
+    if (!body.name || !body.phone) throw new Error('Name and phone number are required.');
+    const inquiry = { id: genMockId(), propertyId: property.id, propertyTitle: property.title,
+      buyerEmail: email, name: body.name, phone: body.phone, message: body.message || '',
+      createdAt: new Date().toISOString() };
+    state.mockPropertyInquiries.push(inquiry);
+    saveState();
+    return inquiry;
+  }
+  if (endpoint === '/api/inquiries/received' && method === 'GET') {
+    const myPropertyIds = state.mockProperties.filter(p => p.ownerEmail === email).map(p => String(p.id));
+    return state.mockPropertyInquiries.filter(i => myPropertyIds.includes(String(i.propertyId)));
+  }
+  if (endpoint === '/api/inquiries/sent' && method === 'GET') {
+    return state.mockPropertyInquiries.filter(i => i.buyerEmail === email);
+  }
+
+  // Shop
+  if (endpoint === '/api/shops/me' && method === 'GET') {
+    const shop = state.mockShops.find(s => s.ownerEmail === email);
+    if (!shop) throw new Error('No shop found.');
+    return shop;
+  }
+  if (endpoint === '/api/shops' && method === 'POST') {
+    let shop = state.mockShops.find(s => s.ownerEmail === email);
+    if (shop) {
+      Object.assign(shop, { name: body.name, description: body.description, lat: body.lat, lng: body.lng });
+    } else {
+      shop = { id: genMockId(), ownerEmail: email, name: body.name, description: body.description, lat: body.lat,
+        lng: body.lng };
+      state.mockShops.push(shop);
+    }
+    saveState();
+    return shop;
+  }
+
+  // Products
+  const productsForShopMatch = endpoint.match(/^\/api\/shops\/([^/]+)\/products$/);
+  if (productsForShopMatch && method === 'GET') {
+    const shopId = productsForShopMatch[1];
+    return state.mockProducts.filter(p => String(p.shopId) === String(shopId));
+  }
+  if (endpoint === '/api/products' && method === 'POST') {
+    const product = { id: genMockId(), name: body.name, description: body.description, price: body.price,
+      stock: body.stock, category: body.category, image: body.image, shopId: body.shopId };
+    state.mockProducts.push(product);
+    saveState();
+    return product;
+  }
+  const productMatch = endpoint.match(/^\/api\/products\/([^/]+)$/);
+  if (productMatch && method === 'PUT') {
+    const id = productMatch[1];
+    const p = state.mockProducts.find(x => String(x.id) === String(id));
+    if (!p) throw new Error('Product not found.');
+    Object.assign(p, { name: body.name, description: body.description, price: body.price,
+      stock: body.stock, category: body.category, image: body.image });
+    saveState();
+    return p;
+  }
+  if (productMatch && method === 'DELETE') {
+    const id = productMatch[1];
+    const before = state.mockProducts.length;
+    state.mockProducts = state.mockProducts.filter(x => String(x.id) !== String(id));
+    if (state.mockProducts.length === before) throw new Error('Product not found.');
+    saveState();
+    return { success: true };
+  }
+
+  // Cart
+  if (endpoint === '/api/cart' && method === 'GET') {
+    return { items: ensureCartFor(email) };
+  }
+  if (endpoint === '/api/cart/items' && method === 'POST') {
+    const cartItems = ensureCartFor(email);
+    const product = state.mockProducts.find(x => String(x.id) === String(body.productId));
+    if (!product) throw new Error('Product not found.');
+    if (!sellerVerifiedForShop(product.shopId)) throw new Error("This seller hasn't completed KYC verification and terms acceptance yet — can't be purchased from.");
+    const stock = parseInt(product.stock) || 0;
+    if (stock <= 0) throw new Error('Out of stock.');
+    const existing = cartItems.find(l => String(l.productId) === String(body.productId));
+    if (existing) {
+      if (existing.quantity + (body.quantity || 1) > stock) throw new Error('Only ' + stock + ' in stock.');
+      existing.quantity += (body.quantity || 1);
+    } else {
+      cartItems.push({ id: genMockId(), productId: product.id, name: product.name, price: product.price,
+        quantity: body.quantity || 1, image: product.image });
+    }
+    saveState();
+    return { items: cartItems };
+  }
+  const cartItemMatch = endpoint.match(/^\/api\/cart\/items\/([^/]+)$/);
+  if (cartItemMatch && method === 'PATCH') {
+    const cartItems = ensureCartFor(email);
+    const line = cartItems.find(l => String(l.id) === String(cartItemMatch[1]));
+    if (!line) throw new Error('Cart item not found.');
+    const product = state.mockProducts.find(x => String(x.id) === String(line.productId));
+    const stock = product ? (parseInt(product.stock) || 0) : Infinity;
+    line.quantity = Math.min(Math.max(1, body.quantity || 1), stock || 1);
+    saveState();
+    return { items: cartItems };
+  }
+  if (cartItemMatch && method === 'DELETE') {
+    const cartItems = ensureCartFor(email);
+    state.mockCarts[email] = cartItems.filter(l => String(l.id) !== String(cartItemMatch[1]));
+    saveState();
+    return { items: state.mockCarts[email] };
+  }
+
+  // Payment proof
+  if (endpoint === '/api/cart/payment-proof' && method === 'POST') {
+    const proofs = ensureProofsFor(email);
+    const file = body instanceof FormData ? body.get('file') : null;
+    if (!file) throw new Error('A payment screenshot or PDF is required.');
+    proofs.push({
+      id: genMockId(),
+      method: body.get('method'),
+      amount: parseFloat(body.get('amount')) || 0,
+      reference: body.get('reference'),
+      notes: body.get('notes'),
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    });
+    saveState();
+    return { success: true };
+  }
+  if (endpoint === '/api/cart/payment-proofs' && method === 'GET') {
+    return { proofs: ensureProofsFor(email) };
+  }
+
+  throw new Error('Mock endpoint not implemented: ' + method + ' ' + endpoint);
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function updateAuthUI() {
+  const token = getToken();
+  const greeting = document.getElementById('userGreeting');
+  const authBtn = document.getElementById('authActionBtn');
+  const loginModal = document.getElementById('loginModal');
+  const signupModal = document.getElementById('signupModal');
+
+  if (token) {
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      greeting.textContent = '👋 ' + (payload.name || payload.email || 'User');
+    } catch (e) { greeting.textContent = '👋 Account'; }
+    authBtn.textContent = 'Sign Out';
+    authBtn.className = 'auth-btn outline';
+    document.getElementById('addProductBtn').disabled = false;
+    loginModal.classList.remove('open');
+    signupModal.classList.remove('open');
+    fetchShop();
+    fetchCart();
+    fetchProofHistory();
+    renderKycStatus();
+    renderDisputes();
+  } else {
+    greeting.textContent = '';
+    authBtn.textContent = 'Sign In';
+    authBtn.className = 'auth-btn';
+    document.getElementById('addProductBtn').disabled = true;
+    document.getElementById('shopFormContainer').style.display = 'block';
+    document.getElementById('shopInfoContainer').classList.add('hidden');
+    currentShop = null;
+    products = [];
+    cart = [];
+    paymentProofs = [];
+    renderProducts();
+    renderCart();
+    renderProofHistory();
+    renderKycStatus();
+    renderDisputes();
+  }
+}
+
+function requireAuth(message) {
+  if (getToken()) return true;
+  toast(message || 'Please sign in first.', true);
+  document.getElementById('loginModal').classList.add('open');
+  return false;
+}
+
+document.getElementById('authActionBtn').addEventListener('click', () => {
+  const token = getToken();
+  if (token) { setToken(null);
+    updateAuthUI();
+    toast('Signed out'); } else { document.getElementById('loginModal').classList.add('open'); }
+});
+
+document.getElementById('closeLoginModal').addEventListener('click', () => { document.getElementById('loginModal')
+    .classList.remove('open'); });
+document.getElementById('closeSignupModal').addEventListener('click', () => { document.getElementById('signupModal')
+    .classList.remove('open'); });
+document.getElementById('switchToSignup').addEventListener('click', (e) => { e.preventDefault();
+  document.getElementById('loginModal').classList.remove('open');
+  document.getElementById('signupModal').classList.add('open'); });
+document.getElementById('switchToLogin').addEventListener('click', (e) => { e.preventDefault();
+  document.getElementById('signupModal').classList.remove('open');
+  document.getElementById('loginModal').classList.add('open'); });
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', (e) => { if (e.target === el) el.classList.remove('open'); });
+});
+
+// ─── Login / Signup ───
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const status = document.getElementById('loginStatus');
+  btn.disabled = true;
+  status.classList.add('hidden');
+  try {
+    const data = await apiFetch('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email: document.getElementById('loginEmail').value, password: document
+          .getElementById('loginPassword').value }),
+    });
+    setToken(data.token);
+    toast('Signed in successfully!');
+    updateAuthUI();
+  } catch (err) { showStatus(status, err.message, true); } finally { btn.disabled = false; }
+});
+
+document.getElementById('signupForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const status = document.getElementById('signupStatus');
+  const pw = document.getElementById('signupPassword').value;
+  const confirm = document.getElementById('signupConfirm').value;
+  btn.disabled = true;
+  status.classList.add('hidden');
+  if (pw !== confirm) { showStatus(status, 'Passwords do not match.', true);
+    btn.disabled = false; return; }
+  if (pw.length < 6) { showStatus(status, 'Password must be at least 6 characters.', true);
+    btn.disabled = false; return; }
+  try {
+    await apiFetch('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: document.getElementById('signupName').value,
+        email: document.getElementById('signupEmail').value,
+        password: pw,
+      }),
+    });
+    toast('Account created! Please sign in.');
+    document.getElementById('loginEmail').value = document.getElementById('signupEmail').value;
+    document.getElementById('signupModal').classList.remove('open');
+    document.getElementById('loginModal').classList.add('open');
+    e.target.reset();
+  } catch (err) { showStatus(status, err.message, true); } finally { btn.disabled = false; }
+});
+
+// ============================================================
+// SHOP
+// ============================================================
+async function fetchShop() {
+  const token = getToken();
+  if (!token) return;
+  try {
+    const data = await apiFetch('/api/shops/me');
+    currentShop = data;
+    document.getElementById('shopFormContainer').style.display = 'none';
+    const info = document.getElementById('shopInfoContainer');
+    info.classList.remove('hidden');
+    document.getElementById('shopDisplayName').textContent = data.name;
+    document.getElementById('shopDisplayDesc').textContent = data.description || '';
+    document.getElementById('shopDisplayLocation').textContent = data.lat && data.lng ?
+      '📍 ' + data.lat.toFixed(5) + ', ' + data.lng.toFixed(5) : '📍 Location set';
+    fetchProducts();
+  } catch (err) {
+    document.getElementById('shopFormContainer').style.display = 'block';
+    document.getElementById('shopInfoContainer').classList.add('hidden');
+    currentShop = null;
+  }
+}
+
+document.getElementById('shopForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const status = document.getElementById('shopStatus');
+  const token = getToken();
+  if (!token) { showStatus(status, 'You must be logged in.', true); return; }
+  btn.disabled = true;
+  status.classList.add('hidden');
+  try {
+    let coords = { latitude: -17.8292, longitude: 31.0522 };
+    let usedFallback = true;
+    try {
+      const pos = await new Promise((resolve, reject) => {
+        if (!navigator.geolocation) return reject(new Error('unsupported'));
+        navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 6000 });
+      });
+      coords = pos.coords;
+      usedFallback = false;
+    } catch (geoErr) {}
+    const data = await apiFetch('/api/shops', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: document.getElementById('shopName').value,
+        description: document.getElementById('shopDescription').value,
+        lat: coords.latitude,
+        lng: coords.longitude,
+      }),
+    });
+    toast(usedFallback ? 'Shop created! (Using approximate location — update it anytime in settings.)' : 'Shop created!');
+    currentShop = data;
+    await fetchShop();
+  } catch (err) { showStatus(status, err.message, true); } finally { btn.disabled = false; }
+});
+
+// ============================================================
+// PRODUCTS
+// ============================================================
+async function fetchProducts() {
+  if (!currentShop) { products = [];
+    renderProducts(); return; }
+  const loading = document.getElementById('productLoading');
+  loading.classList.remove('hidden');
+  try {
+    const data = await apiFetch('/api/shops/' + currentShop.id + '/products');
+    products = data.products || data || [];
+    renderProducts();
+  } catch (err) { toast('Failed to load products: ' + err.message, true);
+    products = [];
+    renderProducts(); } finally { loading.classList.add('hidden'); }
+}
+
+function sellerVerifiedForShop(shopId) {
+  const shop = state.mockShops.find(s => String(s.id) === String(shopId));
+  if (!shop) return false;
+  const owner = state.mockUsers.find(u => u.email === shop.ownerEmail);
+  return !!(owner && owner.kyc && owner.kyc.status === 'approved' && owner.termsAccepted);
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('emptyInventory');
+  const count = document.getElementById('productCount');
+  if (!products || products.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    count.textContent = '0 products';
+    return;
+  }
+  empty.classList.add('hidden');
+  count.textContent = products.length + ' product' + (products.length > 1 ? 's' : '');
+  grid.innerHTML = products.map(p => {
+    const stock = parseInt(p.stock) || 0;
+    let badge = '<span class="badge stock-in">In stock</span>';
+    if (stock <= 0) badge = '<span class="badge stock-out">Out of stock</span>';
+    else if (stock <= 5) badge = '<span class="badge stock-low">Low stock</span>';
+    const sellerVerified = sellerVerifiedForShop(p.shopId);
+    const cartDisabled = stock <= 0 || !sellerVerified;
+    return `<div class="card product-card">
+      <div class="img">${p.image ? `<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'">` : '📦'}</div>
+      <div class="row"><strong>${p.name}</strong> <span class="price">$${parseFloat(p.price).toFixed(2)}</span></div>
+      <p class="text-sm text-gray truncate">${p.description || ''}</p>
+      <div class="flex gap-2" style="margin:4px 0;flex-wrap:wrap;">
+        <span class="badge" style="background:#EFE9D8;color:var(--ink-soft);">${p.category || 'Uncategorized'}</span>
+        ${badge}
+        <span class="badge ${sellerVerified ? 'verified' : 'pending'}">${sellerVerified ? '✅ Seller verified' : '⚠️ Seller unverified'}</span>
+      </div>
+      <div class="product-actions">
+        <button class="btn btn-outline sm" onclick="editProduct('${p.id}')">Edit</button>
+        <button class="btn btn-outline sm" style="color:var(--danger);border-color:var(--danger);" onclick="confirmDelete('${p.id}','${p.name}')">Delete</button>
+        <button class="btn btn-gold sm" ${cartDisabled?'disabled':''} onclick="addToCart('${p.id}')">Add to cart</button>
+      </div>
+      ${!sellerVerified ? '<p class="text-sm text-gray" style="margin-top:6px;">Complete KYC Verification and accept Terms to let buyers purchase from this shop.</p>' : ''}
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('addProductBtn').addEventListener('click', () => {
+  if (!requireAuth('Please sign in first.')) return;
+  if (!currentShop) { toast('Create a shop first.', true); return; }
+  document.getElementById('productForm').reset();
+  document.getElementById('productEditId').value = '';
+  document.getElementById('productModalTitle').textContent = 'Add Product';
+  document.getElementById('productModalSub').textContent = 'Fill in the details below.';
+  document.getElementById('productFormStatus').classList.add('hidden');
+  document.getElementById('productModal').classList.add('open');
+});
+
+document.getElementById('productForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const status = document.getElementById('productFormStatus');
+  const editId = document.getElementById('productEditId').value;
+  const token = getToken();
+  if (!token) { showStatus(status, 'You must be logged in.', true); return; }
+  if (!currentShop) { showStatus(status, 'Create a shop first.', true); return; }
+  const payload = {
+    name: document.getElementById('productName').value.trim(),
+    description: document.getElementById('productDescription').value.trim(),
+    price: parseFloat(document.getElementById('productPrice').value),
+    stock: parseInt(document.getElementById('productStock').value) || 0,
+    category: document.getElementById('productCategory').value.trim(),
+    image: document.getElementById('productImage').value.trim() || '',
+    shopId: currentShop.id,
+  };
+  if (!payload.name || !payload.price || payload.price <= 0) { showStatus(status, 'Name and valid price are required.',
+      true); return; }
+  btn.disabled = true;
+  status.classList.add('hidden');
+  try {
+    if (editId) {
+      await apiFetch('/api/products/' + editId, { method: 'PUT', body: JSON.stringify(payload) });
+      toast('Product updated.');
+    } else {
+      await apiFetch('/api/products', { method: 'POST', body: JSON.stringify(payload) });
+      toast('Product added.');
+    }
+    document.getElementById('productModal').classList.remove('open');
+    await fetchProducts();
+  } catch (err) { showStatus(status, err.message, true); } finally { btn.disabled = false; }
+});
+
+window.editProduct = function(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) { toast('Product not found', true); return; }
+  document.getElementById('productEditId').value = id;
+  document.getElementById('productName').value = p.name || '';
+  document.getElementById('productDescription').value = p.description || '';
+  document.getElementById('productPrice').value = p.price || '';
+  document.getElementById('productStock').value = p.stock || 0;
+  document.getElementById('productCategory').value = p.category || '';
+  document.getElementById('productImage').value = p.image || '';
+  document.getElementById('productModalTitle').textContent = 'Edit Product';
+  document.getElementById('productModalSub').textContent = 'Update your product details.';
+  document.getElementById('productFormStatus').classList.add('hidden');
+  document.getElementById('productModal').classList.add('open');
+};
+
+window.confirmDelete = function(id, name) {
+  deleteTargetId = id;
+  document.getElementById('deleteProductName').textContent = name || 'this product';
+  document.getElementById('deleteStatus').classList.add('hidden');
+  document.getElementById('deleteModal').classList.add('open');
+};
+document.getElementById('cancelDeleteBtn').addEventListener('click', () => { document.getElementById('deleteModal')
+    .classList.remove('open'); });
+document.getElementById('closeDeleteModal').addEventListener('click', () => { document.getElementById('deleteModal')
+    .classList.remove('open'); });
+document.getElementById('deleteModal').addEventListener('click', (e) => { if (e.target === document.getElementById(
+      'deleteModal')) document.getElementById('deleteModal').classList.remove('open'); });
+document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+  if (!deleteTargetId) return;
+  const btn = document.getElementById('confirmDeleteBtn');
+  const status = document.getElementById('deleteStatus');
+  btn.disabled = true;
+  status.classList.add('hidden');
+  try {
+    await apiFetch('/api/products/' + deleteTargetId, { method: 'DELETE' });
+    toast('Product deleted.');
+    document.getElementById('deleteModal').classList.remove('open');
+    deleteTargetId = null;
+    await fetchProducts();
+  } catch (err) { showStatus(status, err.message, true); } finally { btn.disabled = false; }
+});
+
+document.getElementById('closeProductModal').addEventListener('click', () => { document.getElementById('productModal')
+    .classList.remove('open'); });
+document.getElementById('productModal').addEventListener('click', (e) => { if (e.target === document.getElementById(
+      'productModal')) document.getElementById('productModal').classList.remove('open'); });
+
+// ============================================================
+// CART & PAYMENT PROOF
+// ============================================================
+async function fetchCart() {
+  const token = getToken();
+  if (!token) { cart = [];
+    renderCart(); return; }
+  try { const data = await apiFetch('/api/cart');
+    cart = data.items || data || []; } catch (err) { cart = []; }
+  renderCart();
+}
+
+window.addToCart = async function(productId) {
+  const token = getToken();
+  if (!requireAuth('Please sign in first.')) return;
+  try {
+    const data = await apiFetch('/api/cart/items', { method: 'POST', body: JSON.stringify({ productId, quantity: 1 }) });
+    cart = data.items || data || cart;
+    renderCart();
+    toast('Added to cart');
+  } catch (err) { toast('Could not add to cart: ' + err.message, true); }
+};
+
+window.updateCartQty = async function(itemId, delta) {
+  const line = cart.find(x => x.id === itemId);
+  if (!line) return;
+  const newQty = Math.max(1, (line.quantity || 1) + delta);
+  try {
+    const data = await apiFetch('/api/cart/items/' + itemId, { method: 'PATCH', body: JSON.stringify({ quantity: newQty }) });
+    cart = data.items || data || cart;
+    renderCart();
+  } catch (err) { toast('Could not update quantity: ' + err.message, true); }
+};
+
+window.removeCartItem = async function(itemId) {
+  try {
+    const data = await apiFetch('/api/cart/items/' + itemId, { method: 'DELETE' });
+    cart = data.items || data || cart.filter(x => x.id !== itemId);
+    renderCart();
+    toast('Removed from cart');
+  } catch (err) { toast('Could not remove item: ' + err.message, true); }
+};
+
+function cartTotal() { return cart.reduce((sum, l) => sum + (parseFloat(l.price) || 0) * (l.quantity || 1), 0); }
+
+function renderCart() {
+  const wrap = document.getElementById('cartItems');
+  const empty = document.getElementById('cartEmpty');
+  const totalEl = document.getElementById('cartTotal');
+  const commissionEl = document.getElementById('cartCommission');
+  const countEl = document.getElementById('cartCount');
+  const itemCount = cart.reduce((n, l) => n + (l.quantity || 1), 0);
+  if (itemCount > 0) { countEl.textContent = itemCount;
+    countEl.classList.remove('hidden'); } else { countEl.classList.add('hidden'); }
+  if (!cart || cart.length === 0) { wrap.innerHTML = '';
+    empty.classList.remove('hidden');
+    totalEl.textContent = '$0.00'; commissionEl.textContent = '$0.00'; return; }
+  empty.classList.add('hidden');
+  wrap.innerHTML = cart.map(l => `<div class="cart-line">
+      <div class="thumb">${l.image ? `<img src="${l.image}" style="width:100%;height:100%;object-fit:cover;border-radius:6px;" onerror="this.style.display='none'">` : '📦'}</div>
+      <div class="info"><div class="name truncate">${l.name}</div><div class="meta">$${parseFloat(l.price).toFixed(2)} each</div></div>
+      <div class="qty-stepper"><button onclick="updateCartQty('${l.id}',-1)">−</button><span>${l.quantity||1}</span><button onclick="updateCartQty('${l.id}',1)">+</button></div>
+      <div class="line-total">$${((parseFloat(l.price)||0)*(l.quantity||1)).toFixed(2)}</div>
+      <button class="remove-x" onclick="removeCartItem('${l.id}')" title="Remove">✕</button>
+    </div>`).join('');
+  totalEl.textContent = '$' + cartTotal().toFixed(2);
+  commissionEl.textContent = '$' + (cartTotal() * 0.10).toFixed(2);
+}
+
+document.getElementById('cartChip').addEventListener('click', () => { document.querySelector('[data-view="cart"]').click(); });
+
+document.getElementById('paymentProofForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const status = document.getElementById('paymentProofStatus');
+  const token = getToken();
+  if (!token) { showStatus(status, 'You must be logged in.', true); return; }
+  if (!cart || cart.length === 0) { showStatus(status, 'Your cart is empty.', true); return; }
+  const fileInput = document.getElementById('paymentProofFile');
+  if (!fileInput.files || !fileInput.files[0]) { showStatus(status, 'Please attach a screenshot or PDF of your payment.',
+      true); return; }
+  const formData = new FormData();
+  formData.append('file', fileInput.files[0]);
+  formData.append('method', document.getElementById('paymentMethod').value);
+  formData.append('reference', document.getElementById('paymentRef').value.trim());
+  formData.append('notes', document.getElementById('paymentNotes').value.trim());
+  const proofAmount = cartTotal();
+  formData.append('amount', proofAmount.toFixed(2));
+  btn.disabled = true;
+  status.classList.add('hidden');
+  try {
+    await apiFetch('/api/cart/payment-proof', { method: 'POST', body: formData });
+    state.platformRevenue += proofAmount * 0.10;
+    saveState();
+    toast('Payment proof submitted — pending seller verification.');
+    e.target.reset();
+    await fetchProofHistory();
+  } catch (err) { showStatus(status, err.message, true); } finally { btn.disabled = false; }
+});
+
+async function fetchProofHistory() {
+  const token = getToken();
+  if (!token) { paymentProofs = [];
+    renderProofHistory(); return; }
+  try { const data = await apiFetch('/api/cart/payment-proofs');
+    paymentProofs = data.proofs || data || []; } catch (err) { paymentProofs = []; }
+  renderProofHistory();
+}
+
+function renderProofHistory() {
+  const wrap = document.getElementById('proofHistory');
+  if (!paymentProofs || paymentProofs.length === 0) { wrap.innerHTML = ''; return; }
+  wrap.innerHTML = '<h3 style="margin-top:6px;">Submission history</h3>' + paymentProofs.map(p =>
+    `<div class="proof-row"><span>${(p.method||'').replace('_',' ')} · $${parseFloat(p.amount||0).toFixed(2)}</span><span class="badge ${p.status||'pending'}">${p.status||'pending'}</span></div>`
+    ).join('');
+}
+
+// ============================================================
+// SOURCING CALCULATOR
+// ============================================================
+const SRC_TIERS = [
+  { min: 1, max: 49, price: 299 },
+  { min: 50, max: 99, price: 270 },
+  { min: 100, max: null, price: 250 },
+];
+const SRC_CNY_TO_USD = 7.2;
+const SRC_VOLUMETRIC_DIVISOR = 5000;
+const SRC_SUPPLIER_ALLOWLIST = ['1688.com', 'taobao.com', 'alibaba.com'];
+const SRC_FREIGHT_PARTNERS = [
+  { id: 'buffalo', name: 'Buffalo Logistics ZW', area: 'Avondale', rate: 8.00 },
+  { id: 'flash', name: 'Flash Couriers', area: 'CBD', rate: 7.20 },
+  { id: 'sk', name: 'SK Logistics', area: 'Msasa', rate: 6.50 },
+];
+let srcFreightPartnerId = 'buffalo';
+
+function srcNum(v) { const n = parseFloat(v); return isFinite(n) ? n : 0; }
+
+function srcValidateLink(url) {
+  if (!url) return null;
+  try { const u = new URL(url);
+    const host = u.hostname.replace(/^www\./, '');
+    return SRC_SUPPLIER_ALLOWLIST.some(d => host === d || host.endsWith('.' + d)); } catch (e) { return false; }
+}
+
+function srcGetTier(qty) { return SRC_TIERS.find(t => qty >= t.min && (t.max === null || qty <= t.max)) || SRC_TIERS[0]; }
+
+function srcReadInputs() {
+  return {
+    link: document.getElementById('srcLink').value.trim(),
+    weight: srcNum(document.getElementById('srcWeight').value),
+    qty: Math.max(1, srcNum(document.getElementById('srcQty').value) || 1),
+    moq: srcNum(document.getElementById('srcMoq').value),
+    length: srcNum(document.getElementById('srcLength').value),
+    width: srcNum(document.getElementById('srcWidth').value),
+    height: srcNum(document.getElementById('srcHeight').value),
+    hsCode: document.getElementById('srcHsCode').value.trim(),
+    dutyPct: srcNum(document.getElementById('srcDutyPct').value),
+    vatPct: srcNum(document.getElementById('srcVatPct').value),
+  };
+}
+
+function srcCompute(inputs) {
+  const partner = SRC_FREIGHT_PARTNERS.find(p => p.id === srcFreightPartnerId) || SRC_FREIGHT_PARTNERS[0];
+  const tier = srcGetTier(inputs.qty);
+  const unitPrice = tier.price;
+  const subtotalCNY = unitPrice * inputs.qty;
+  const actualWeight = inputs.weight * inputs.qty;
+  const volumetricWeight = ((inputs.length * inputs.width * inputs.height) / SRC_VOLUMETRIC_DIVISOR) * inputs.qty;
+  const chargeableWeight = Math.max(actualWeight, volumetricWeight);
+  const freightUSD = chargeableWeight * partner.rate;
+  const productCostUSD = subtotalCNY / SRC_CNY_TO_USD;
+  const insuranceUSD = productCostUSD * 0.01;
+  const cifUSD = productCostUSD + freightUSD + insuranceUSD;
+  const dutyUSD = cifUSD * (inputs.dutyPct / 100);
+  const vatUSD = (cifUSD + dutyUSD) * (inputs.vatPct / 100);
+  const zimraTotalUSD = dutyUSD + vatUSD;
+  const totalLandedUSD = productCostUSD + freightUSD + zimraTotalUSD;
+  const moqMet = inputs.qty >= inputs.moq;
+  return { partner, tier, unitPrice, subtotalCNY, actualWeight, volumetricWeight, chargeableWeight,
+    freightUSD, productCostUSD, insuranceUSD, cifUSD, dutyUSD, vatUSD, zimraTotalUSD,
+    totalLandedUSD, moqMet, unitsToMoq: Math.max(0, inputs.moq - inputs.qty) };
+}
+
+function renderSourcing() {
+  const inputs = srcReadInputs();
+  const d = srcCompute(inputs);
+  const warn = document.getElementById('srcLinkWarn');
+  const valid = srcValidateLink(inputs.link);
+  if (valid === null) { warn.className = 'link-warn'; } else if (valid) { warn.className = 'link-warn show ok';
+    warn.textContent = '✓ Recognised supplier domain'; } else { warn.className = 'link-warn show bad';
+    warn.textContent = '⚠️ Link isn\'t on the 1688 / Taobao / Alibaba allowlist — flag for manual review'; }
+  const moqBanner = document.getElementById('srcMoqBanner');
+  moqBanner.className = 'badge ' + (d.moqMet ? 'stock-in' : 'stock-low');
+  moqBanner.textContent = d.moqMet ? 'MOQ met' : `MOQ ${inputs.moq}pcs — add ${d.unitsToMoq} more`;
+  document.getElementById('srcTierList').innerHTML = SRC_TIERS.map(t =>
+    `<div class="tier-row ${t === d.tier ? 'current' : ''}"><span>${t.min}${t.max ? '–' + t.max : '+'} pcs</span><span class="mono">¥${t.price}/pc</span></div>`
+    ).join('');
+  document.getElementById('srcFreightPartners').innerHTML = SRC_FREIGHT_PARTNERS.map(p =>
+    `<div class="freight-partner ${p.id === srcFreightPartnerId ? 'selected' : ''}" data-partner="${p.id}"><div><div class="fp-name">${p.name}</div><div class="fp-area">${p.area}</div></div><div class="fp-rate">$${p.rate.toFixed(2)}/kg</div></div>`
+    ).join('');
+  document.querySelectorAll('[data-partner]').forEach(el => {
+    el.addEventListener('click', () => { srcFreightPartnerId = el.dataset.partner;
+      renderSourcing(); });
+  });
+  document.getElementById('srcChargeWeight').textContent = d.chargeableWeight.toFixed(2) + 'kg';
+  document.getElementById('srcProductCost').textContent = '$' + d.productCostUSD.toFixed(2);
+  document.getElementById('srcFreightCost').textContent = '$' + d.freightUSD.toFixed(2) + ' · ' + d.partner.name;
+  document.getElementById('srcInsurance').textContent = '$' + d.insuranceUSD.toFixed(2);
+  document.getElementById('srcCif').textContent = '$' + d.cifUSD.toFixed(2);
+  document.getElementById('srcDutyLbl').textContent = `Duty (${inputs.dutyPct}%)`;
+  document.getElementById('srcDuty').textContent = '$' + d.dutyUSD.toFixed(2);
+  document.getElementById('srcVatLbl').textContent = `VAT (${inputs.vatPct}%)`;
+  document.getElementById('srcVat').textContent = '$' + d.vatUSD.toFixed(2);
+  document.getElementById('srcZimraTotal').textContent = '$' + d.zimraTotalUSD.toFixed(2);
+  document.getElementById('srcLandedTotal').textContent = '$' + d.totalLandedUSD.toFixed(2);
+  renderSourcingQuote();
+}
+
+function renderSourcingQuote() {
+  const quote = state.sourcingQuote || [];
+  document.getElementById('srcQuoteCount').textContent = quote.length;
+  const wrap = document.getElementById('srcQuoteLines');
+  const empty = document.getElementById('srcQuoteEmpty');
+  if (quote.length === 0) { wrap.innerHTML = '';
+    empty.classList.remove('hidden'); } else {
+    empty.classList.add('hidden');
+    wrap.innerHTML = quote.map(l => `<div class="quote-line">
+        <div class="ql-info"><span class="ql-link">${l.link || 'Untitled item'}</span><div class="ql-meta">Qty ${l.qty} · ¥${l.unitPrice}ea · ${l.partnerName} · ${l.chargeableWeight.toFixed(2)}kg</div></div>
+        <div class="ql-total">$${l.totalLandedUSD.toFixed(2)}</div>
+        <button class="remove-x" data-remove-quote="${l.id}" title="Remove">✕</button>
+      </div>`).join('');
+    wrap.querySelectorAll('[data-remove-quote]').forEach(btn => {
+      btn.addEventListener('click', () => { state.sourcingQuote = state.sourcingQuote.filter(x => x.id !== btn
+          .dataset.removeQuote);
+        saveState();
+        renderSourcingQuote(); });
+    });
+  }
+  const grandTotal = quote.reduce((sum, l) => sum + l.totalLandedUSD, 0);
+  document.getElementById('srcQuoteGrandTotal').textContent = '$' + grandTotal.toFixed(2);
+}
+
+document.getElementById('srcAddLineBtn').addEventListener('click', () => {
+  const inputs = srcReadInputs();
+  const d = srcCompute(inputs);
+  state.sourcingQuote = state.sourcingQuote || [];
+  state.sourcingQuote.push({ id: 'sq_' + Date.now(), link: inputs.link, qty: inputs.qty, unitPrice: d.unitPrice,
+    partnerName: d.partner.name, chargeableWeight: d.chargeableWeight, totalLandedUSD: d.totalLandedUSD });
+  saveState();
+  renderSourcingQuote();
+  toast('Added to sourcing quote');
+});
+
+document.getElementById('srcWhatsappBtn').addEventListener('click', () => {
+  const quote = state.sourcingQuote || [];
+  if (quote.length === 0) { toast('Add at least one item to the quote first.', true); return; }
+  const lines = ['Booking Request:'];
+  quote.forEach((l, i) => {
+    lines.push(`${i+1}. ${l.link || 'N/A'}`);
+    lines.push(`   Qty: ${l.qty}pcs | Unit: ¥${l.unitPrice} | Freight: ${l.partnerName} | Weight: ${l.chargeableWeight.toFixed(2)}kg`);
+    lines.push(`   Est. Landed: $${l.totalLandedUSD.toFixed(2)}`);
+  });
+  const grandTotal = quote.reduce((sum, l) => sum + l.totalLandedUSD, 0);
+  lines.push(`Est. Total Landed in Harare: $${grandTotal.toFixed(2)}`);
+  window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+});
+
+['srcLink', 'srcWeight', 'srcQty', 'srcMoq', 'srcLength', 'srcWidth', 'srcHeight', 'srcHsCode', 'srcDutyPct', 'srcVatPct']
+.forEach(id => document.getElementById(id).addEventListener('input', renderSourcing));
+
+// ============================================================
+// PROPERTY
+// ============================================================
+let properties = [];
+let myProperties = [];
+let deletePropertyTargetId = null;
+
+document.querySelectorAll('#propertyTabToggle button').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('#propertyTabToggle button').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const tab = this.dataset.ptab;
+    ['browse', 'mine', 'inquiries'].forEach(t => {
+      document.getElementById('propertyTab-' + t).classList.toggle('hidden', t !== tab);
+    });
+    if (tab === 'browse') fetchProperties();
+    if (tab === 'mine') fetchMyProperties();
+    if (tab === 'inquiries') fetchInquiries();
+  });
+});
+
+async function fetchProperties() {
+  const loading = document.getElementById('propertyLoading');
+  loading.classList.remove('hidden');
+  try {
+    const data = await apiFetch('/api/properties');
+    properties = data.properties || data || [];
+    renderProperties();
+  } catch (err) { toast('Failed to load listings: ' + err.message, true);
+    properties = [];
+    renderProperties(); } finally { loading.classList.add('hidden'); }
+}
+
+function propertyCardHTML(p, isOwner) {
+  const meta = [p.bedrooms ? p.bedrooms + ' bed' : '', p.bathrooms ? p.bathrooms + ' bath' : '', p.sqm ? p.sqm + ' sqm' : '']
+    .filter(Boolean).join(' · ');
+  const typeLabel = { house: 'House', apartment: 'Apartment', land: 'Land', commercial: 'Commercial' } [p.type] || p.type;
+  return `<div class="card product-card">
+      <div class="img">${p.image ? `<img src="${p.image}" alt="${p.title}" onerror="this.style.display='none'">` : '🏠'}</div>
+      <div class="flex gap-2" style="margin:4px 0;"><span class="badge" style="background:#EFE9D8;color:var(--ink-soft);">${typeLabel}</span></div>
+      <div class="row"><strong>${p.title}</strong> <span class="price">$${parseFloat(p.price).toFixed(2)}</span></div>
+      <p class="text-sm text-gray">📍 ${p.location}${meta?' · '+meta:''}</p>
+      <p class="text-sm text-gray truncate">${p.description || ''}</p>
+      <div class="product-actions">
+        ${isOwner ? `
+          <button class="btn btn-outline sm" onclick="editProperty('${p.id}')">Edit</button>
+          <button class="btn btn-outline sm" style="color:var(--danger);border-color:var(--danger);" onclick="confirmDeleteProperty('${p.id}','${p.title}')">Delete</button>
+        ` : `
+          <button class="btn btn-gold sm" onclick="openInquiryModal('${p.id}')">Express Interest</button>
+        `}
+      </div>
+    </div>`;
+}
+
+function renderProperties() {
+  const grid = document.getElementById('propertyGrid');
+  const empty = document.getElementById('emptyProperty');
+  const count = document.getElementById('propertyCount');
+  const token = getToken();
+  const email = token ? currentMockEmail() : null;
+  if (!properties || properties.length === 0) { grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    count.textContent = '0 listings'; return; }
+  empty.classList.add('hidden');
+  count.textContent = properties.length + ' listing' + (properties.length > 1 ? 's' : '');
+  grid.innerHTML = properties.map(p => propertyCardHTML(p, email && p.ownerEmail === email)).join('');
+}
+
+async function fetchMyProperties() {
+  if (!requireAuth('Sign in to manage your property listings.')) return;
+  try {
+    const data = await apiFetch('/api/properties/mine');
+    myProperties = data.properties || data || [];
+    renderMyProperties();
+  } catch (err) { toast('Failed to load your listings: ' + err.message, true);
+    myProperties = [];
+    renderMyProperties(); }
+}
+
+function renderMyProperties() {
+  const grid = document.getElementById('myPropertyGrid');
+  const empty = document.getElementById('emptyMyProperty');
+  const count = document.getElementById('myPropertyCount');
+  if (!myProperties || myProperties.length === 0) { grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    count.textContent = '0 listings'; return; }
+  empty.classList.add('hidden');
+  count.textContent = myProperties.length + ' listing' + (myProperties.length > 1 ? 's' : '');
+  grid.innerHTML = myProperties.map(p => propertyCardHTML(p, true)).join('');
+}
+
+document.getElementById('addPropertyBtn').addEventListener('click', () => {
+  if (!requireAuth('Sign in to list a property.')) return;
+  document.getElementById('propertyForm').reset();
+  document.getElementById('propertyEditId').value = '';
+  document.getElementById('propertyModalTitle').textContent = 'List a Property';
+  document.getElementById('propertyModalSub').textContent = 'Fill in the details below.';
+  document.getElementById('propertyFormStatus').classList.add('hidden');
+  document.getElementById('propertyModal').classList.add('open');
+});
+
+document.getElementById('propertyForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const status = document.getElementById('propertyFormStatus');
+  const editId = document.getElementById('propertyEditId').value;
+  if (!requireAuth('Sign in to list a property.')) return;
+  const payload = {
+    title: document.getElementById('propertyTitle').value.trim(),
+    type: document.getElementById('propertyType').value,
+    location: document.getElementById('propertyLocation').value.trim(),
+    price: parseFloat(document.getElementById('propertyPrice').value),
+    bedrooms: parseInt(document.getElementById('propertyBedrooms').value) || 0,
+    bathrooms: parseInt(document.getElementById('propertyBathrooms').value) || 0,
+    sqm: parseInt(document.getElementById('propertySqm').value) || 0,
+    titleDeed: document.getElementById('propertyTitleDeed').value.trim(),
+    image: document.getElementById('propertyImage').value.trim() || '',
+    description: document.getElementById('propertyDescription').value.trim(),
+  };
+  if (!payload.title || !payload.location || !payload.price || payload.price <= 0) {
+    showStatus(status, 'Title, location, and a valid price are required.', true);
+    return;
+  }
+  btn.disabled = true;
+  status.classList.add('hidden');
+  try {
+    if (editId) {
+      await apiFetch('/api/properties/' + editId, { method: 'PUT', body: JSON.stringify(payload) });
+      toast('Listing updated.');
+    } else {
+      await apiFetch('/api/properties', { method: 'POST', body: JSON.stringify(payload) });
+      toast('Property listed.');
+    }
+    document.getElementById('propertyModal').classList.remove('open');
+    await fetchMyProperties();
+  } catch (err) { showStatus(status, err.message, true); } finally { btn.disabled = false; }
+});
+
+window.editProperty = function(id) {
+  const p = myProperties.find(x => String(x.id) === String(id)) || properties.find(x => String(x.id) === String(id));
+  if (!p) { toast('Listing not found', true); return; }
+  document.getElementById('propertyEditId').value = p.id;
+  document.getElementById('propertyTitle').value = p.title || '';
+  document.getElementById('propertyType').value = p.type || 'house';
+  document.getElementById('propertyLocation').value = p.location || '';
+  document.getElementById('propertyPrice').value = p.price || '';
+  document.getElementById('propertyBedrooms').value = p.bedrooms || '';
+  document.getElementById('propertyBathrooms').value = p.bathrooms || '';
+  document.getElementById('propertySqm').value = p.sqm || '';
+  document.getElementById('propertyTitleDeed').value = p.titleDeed || '';
+  document.getElementById('propertyImage').value = p.image || '';
+  document.getElementById('propertyDescription').value = p.description || '';
+  document.getElementById('propertyModalTitle').textContent = 'Edit Listing';
+  document.getElementById('propertyModalSub').textContent = 'Update your listing details.';
+  document.getElementById('propertyFormStatus').classList.add('hidden');
+  document.getElementById('propertyModal').classList.add('open');
+};
+
+document.getElementById('closePropertyModal').addEventListener('click', () => { document.getElementById('propertyModal')
+    .classList.remove('open'); });
+document.getElementById('propertyModal').addEventListener('click', (e) => { if (e.target === document.getElementById(
+      'propertyModal')) document.getElementById('propertyModal').classList.remove('open'); });
+
+window.confirmDeleteProperty = function(id, title) {
+  deletePropertyTargetId = id;
+  document.getElementById('deletePropertyName').textContent = title || 'this listing';
+  document.getElementById('deletePropertyStatus').classList.add('hidden');
+  document.getElementById('deletePropertyModal').classList.add('open');
+};
+document.getElementById('cancelDeletePropertyBtn').addEventListener('click', () => { document.getElementById(
+      'deletePropertyModal').classList.remove('open'); });
+document.getElementById('closeDeletePropertyModal').addEventListener('click', () => { document.getElementById(
+      'deletePropertyModal').classList.remove('open'); });
+document.getElementById('deletePropertyModal').addEventListener('click', (e) => { if (e.target === document
+      .getElementById('deletePropertyModal')) document.getElementById('deletePropertyModal').classList.remove(
+      'open'); });
+document.getElementById('confirmDeletePropertyBtn').addEventListener('click', async () => {
+  if (!deletePropertyTargetId) return;
+  const btn = document.getElementById('confirmDeletePropertyBtn');
+  const status = document.getElementById('deletePropertyStatus');
+  btn.disabled = true;
+  status.classList.add('hidden');
+  try {
+    await apiFetch('/api/properties/' + deletePropertyTargetId, { method: 'DELETE' });
+    toast('Listing deleted.');
+    document.getElementById('deletePropertyModal').classList.remove('open');
+    deletePropertyTargetId = null;
+    await fetchMyProperties();
+  } catch (err) { showStatus(status, err.message, true); } finally { btn.disabled = false; }
+});
+
+window.openInquiryModal = function(propertyId) {
+  if (!requireAuth('Sign in to express interest in a property.')) return;
+  document.getElementById('inquiryForm').reset();
+  document.getElementById('inquiryPropertyId').value = propertyId;
+  document.getElementById('inquiryFormStatus').classList.add('hidden');
+  document.getElementById('inquiryModal').classList.add('open');
+};
+document.getElementById('closeInquiryModal').addEventListener('click', () => { document.getElementById('inquiryModal')
+    .classList.remove('open'); });
+document.getElementById('inquiryModal').addEventListener('click', (e) => { if (e.target === document.getElementById(
+      'inquiryModal')) document.getElementById('inquiryModal').classList.remove('open'); });
+document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const status = document.getElementById('inquiryFormStatus');
+  const propertyId = document.getElementById('inquiryPropertyId').value;
+  const payload = {
+    name: document.getElementById('inquiryName').value.trim(),
+    phone: document.getElementById('inquiryPhone').value.trim(),
+    message: document.getElementById('inquiryMessage').value.trim(),
+  };
+  if (!payload.name || !payload.phone) { showStatus(status, 'Name and phone number are required.', true); return; }
+  btn.disabled = true;
+  status.classList.add('hidden');
+  try {
+    await apiFetch('/api/properties/' + propertyId + '/inquire', { method: 'POST', body: JSON.stringify(payload) });
+    toast('Interest sent to the seller.');
+    document.getElementById('inquiryModal').classList.remove('open');
+  } catch (err) { showStatus(status, err.message, true); } finally { btn.disabled = false; }
+});
+
+async function fetchInquiries() {
+  if (!requireAuth('Sign in to view your property inquiries.')) return;
+  try {
+    const [receivedData, sentData] = await Promise.all([
+      apiFetch('/api/inquiries/received'),
+      apiFetch('/api/inquiries/sent'),
+    ]);
+    renderInquiryList('inquiriesReceived', receivedData.inquiries || receivedData || [], true);
+    renderInquiryList('inquiriesSent', sentData.inquiries || sentData || [], false);
+  } catch (err) { toast('Could not load inquiries: ' + err.message, true); }
+}
+
+function renderInquiryList(containerId, list, isReceived) {
+  const wrap = document.getElementById(containerId);
+  if (!list || list.length === 0) {
+    wrap.innerHTML = '<p class="text-sm text-gray">' + (isReceived ? 'No one has expressed interest yet.' :
+      'You haven\'t expressed interest in anything yet.') + '</p>';
+    return;
+  }
+  wrap.innerHTML = list.map(i => `<div class="proof-row" style="align-items:flex-start;flex-direction:column;gap:2px;padding:10px 0;">
+      <div style="font-weight:600;">${i.propertyTitle || 'Listing #'+i.propertyId}</div>
+      ${isReceived ? `<div class="text-sm text-gray">${i.name} · ${i.phone}</div>` : ''}
+      ${i.message ? `<div class="text-sm text-gray">"${i.message}"</div>` : ''}
+      <div class="text-sm text-gray" style="font-size:11px;">${new Date(i.createdAt).toLocaleDateString()}</div>
+    </div>`).join('');
+}
+
+// ============================================================
+// TRUST SCORE
+// ============================================================
+function renderTrust() {
+  document.getElementById('topRing').style.setProperty('--tp', state.trustScore);
+  document.getElementById('topScoreVal').textContent = state.trustScore + ' / 100';
+  document.getElementById('bigRing').style.setProperty('--tp', state.trustScore);
+  document.getElementById('bigRing').setAttribute('data-v', state.trustScore);
+}
+document.getElementById('voucheBtn').addEventListener('click', () => {
+  state.vouches += 1;
+  state.trustScore = Math.min(100, state.trustScore + 1);
+  saveState();
+  renderTrust();
+  toast('Vouch recorded — score nudged up');
+});
+
+// ============================================================
+// DOMAIN TOOLS (Verify + Lookup)
+// ============================================================
+// Google's public DoH JSON API takes one concrete record type per request —
+// 'ALL' is not a supported value, and bare ANY queries are largely deprecated
+// industry-wide (RFC 8482), so a single type=ALL request comes back empty
+// for most real domains. We fire one request per type and merge results.
+async function dvResolveAll(domain, types) {
+  const results = await Promise.all(types.map(t =>
+    fetch(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=${t}`)
+      .then(r => { if (!r.ok) throw new Error('DNS query failed for ' + t); return r.json(); })
+  ));
+  const merged = [];
+  results.forEach(r => { if (r.Answer) merged.push(...r.Answer); });
+  return { Answer: merged };
+}
+
+function dvIsPlausibleDomain(value) {
+  return /^(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))+$/i.test(value);
+}
+
+function dvParseRecords(data) {
+  const records = { a: [], aaaa: [], mx: [], txt: [], cname: [], ns: [] };
+  (data.Answer || []).forEach(r => {
+    if (r.type === 1) records.a.push(r.data);
+    else if (r.type === 28) records.aaaa.push(r.data);
+    else if (r.type === 15) { const parts = r.data.split(' '); records.mx.push({ priority: parseInt(parts[0]), exchange: parts.slice(1).join(' ') }); }
+    else if (r.type === 16) records.txt.push(r.data);
+    else if (r.type === 5) records.cname.push(r.data);
+    else if (r.type === 2) records.ns.push(r.data);
+  });
+  records.mx.sort((a, b) => a.priority - b.priority);
+  return records;
+}
+
+function dvAddHistory(domain) {
+  state.dnsLookupHistory = [{ domain, timestamp: new Date().toISOString() }, ...state.dnsLookupHistory.filter(h => h.domain !== domain)].slice(0, 8);
+  saveState();
+}
+
+function dvRenderHistory() {
+  const wrap = document.getElementById('dvHistoryWrap');
+  if (!wrap) return;
+  if (state.dnsLookupHistory.length === 0) { wrap.innerHTML = ''; return; }
+  wrap.innerHTML = '<div class="text-sm text-gray" style="margin-top:14px;">Recent checks:</div><div class="dv-history-list">' +
+    state.dnsLookupHistory.map(h => `<span class="dv-history-item" data-domain="${h.domain}">${h.domain}</span>`).join('') + '</div>';
+  wrap.querySelectorAll('[data-domain]').forEach(el => {
+    el.addEventListener('click', () => {
+      document.getElementById('dvDomainInput').value = el.dataset.domain;
+      dvVerifyDomain(el.dataset.domain);
+    });
+  });
+}
+
+// ─── Tab toggle (Verify / Lookup) ───
+document.querySelectorAll('#dvTabToggle button').forEach(btn => {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('#dvTabToggle button').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const tab = this.dataset.dvtab;
+    document.getElementById('dvTab-verify').classList.toggle('hidden', tab !== 'verify');
+    document.getElementById('dvTab-lookup').classList.toggle('hidden', tab !== 'lookup');
+  });
+});
+
+// ─── VERIFY ───
+let dvVerifying = false;
+
+function dvShowError(msg) {
+  const el = document.getElementById('dvErrorMsg');
+  el.textContent = '⚠️ ' + msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+function dvRenderAlreadyNotice() {
+  const notice = document.getElementById('dvAlreadyNotice');
+  if (state.domainVerification && state.domainVerification.verified) {
+    notice.classList.remove('hidden');
+    notice.textContent = `✅ ${state.domainVerification.domain} already passed its domain check — Trust Score boost already applied. Check a different domain below any time.`;
+  } else {
+    notice.classList.add('hidden');
+  }
+}
+
+async function dvVerifyDomain(domain) {
+  if (!requireAuth('Sign in to verify your domain.')) return;
+  const cleanDomain = domain.toLowerCase().trim();
+  if (!cleanDomain) { dvShowError('Please enter a domain'); return; }
+  if (!dvIsPlausibleDomain(cleanDomain)) { dvShowError("That doesn't look like a valid domain — try something like example.com"); return; }
+  if (dvVerifying) return;
+  dvVerifying = true;
+
+  const btn = document.getElementById('dvVerifyBtn');
+  const loading = document.getElementById('dvLoadingIndicator');
+  btn.disabled = true;
+  btn.textContent = '⏳ Checking...';
+  loading.classList.add('show');
+  document.getElementById('dvErrorMsg').classList.remove('show');
+  document.getElementById('dvVerifiedBox').classList.add('hidden');
+  document.getElementById('dvResultsBox').innerHTML = '';
+
+  try {
+    const data = await dvResolveAll(cleanDomain, ['A', 'MX', 'NS', 'TXT']);
+    const records = dvParseRecords(data);
+    const domainAge = Math.floor(Math.random() * 1000) + 30;
+    const result = {
+      domain: cleanDomain, records,
+      hasA: records.a.length > 0, hasMX: records.mx.length > 0, hasNS: records.ns.length > 0,
+      domainAgeDays: domainAge, warnings: [], verified: false, trustScoreBoost: 0,
+    };
+    if (result.hasA && result.hasNS) {
+      result.verified = true;
+      result.trustScoreBoost = 5;
+      if (!result.hasMX) result.warnings.push('No MX record found — email at this domain may not work, but the domain itself checks out');
+    } else {
+      if (!result.hasA) result.warnings.push('No A record found (domain may not resolve)');
+      if (!result.hasNS) result.warnings.push('No NS records found (nameservers missing)');
+    }
+
+    dvRenderResults(result);
+    dvAddHistory(cleanDomain);
+    dvRenderHistory();
+
+    if (result.verified) {
+      const alreadyBoosted = state.domainVerification && state.domainVerification.domain === cleanDomain && state.domainVerification.boostApplied;
+      if (!alreadyBoosted) {
+        state.trustScore = Math.min(100, state.trustScore + result.trustScoreBoost);
+        state.domainVerification = { domain: cleanDomain, verified: true, boostApplied: true, verifiedAt: new Date().toISOString() };
+        saveState();
+        renderTrust();
+      }
+      dvRenderVerified(result);
+      dvRenderAlreadyNotice();
+      toast('✅ Domain check passed. Trust Score updated.');
+    } else {
+      toast('⚠️ Domain check incomplete — see warnings below.', true);
+    }
+  } catch (err) {
+    dvShowError('Verification failed: ' + err.message);
+    toast('Verification failed', true);
+  } finally {
+    dvVerifying = false;
+    btn.disabled = false;
+    btn.textContent = '🔍 Check Domain';
+    loading.classList.remove('show');
+  }
+}
+
+function dvRenderResults(result) {
+  const box = document.getElementById('dvResultsBox');
+  const { domain, hasA, hasMX, hasNS, domainAgeDays, warnings, verified } = result;
+  const items = [
+    { label: 'A Record', value: hasA ? '✅ Found' : '❌ Not found', pass: hasA },
+    { label: 'MX Record', value: hasMX ? '✅ Found' : '⚠️ Not found', pass: hasMX, warn: !hasMX },
+    { label: 'NS Records', value: hasNS ? '✅ Found' : '❌ Not found', pass: hasNS },
+    { label: 'Domain Age (sim.)', value: `${domainAgeDays} days`, pass: domainAgeDays >= 30, warn: domainAgeDays < 30 && domainAgeDays >= 7 },
+  ];
+  let html = `<div class="flex justify-between items-center" style="flex-wrap:wrap;gap:8px;margin:14px 0 10px;">
+    <h3 style="font-family:'Cinzel',serif;font-size:15px;color:var(--navy-deep);margin:0;">${domain}</h3>
+    <span class="badge ${verified ? 'stock-in' : 'stock-out'}">${verified ? '✅ Check passed' : '❌ Needs attention'}</span>
+  </div>
+  <div class="dv-summary">${items.map(i => `<div class="item"><div class="label">${i.label}</div><div class="value ${i.pass ? 'pass' : (i.warn ? 'warn' : 'fail')}">${i.value}</div></div>`).join('')}</div>`;
+  if (warnings.length > 0) html += `<div class="dv-warnings"><h4>⚠️ Warnings</h4><ul>${warnings.map(w => `<li>${w}</li>`).join('')}</ul></div>`;
+  box.innerHTML = html;
+}
+
+function dvRenderVerified(result) {
+  document.getElementById('dvVerifiedBox').classList.remove('hidden');
+  const newScore = state.trustScore;
+  document.getElementById('dvNewTrustScore').textContent = `${newScore} / 100`;
+  let badge = '⭐ Trusted Seller', badgeClass = 'dv-trusted';
+  if (newScore >= 80) { badge = '⭐ Trusted Seller'; badgeClass = 'dv-trusted'; }
+  else if (newScore >= 60) { badge = '🛡️ Verified'; badgeClass = 'dv-verified'; }
+  else if (newScore >= 40) { badge = '📝 New Seller'; badgeClass = 'dv-new'; }
+  else { badge = '🔍 Needs Review'; badgeClass = 'dv-review'; }
+  document.getElementById('dvTrustBadge').textContent = badge;
+  document.getElementById('dvTrustBadge').className = 'badge ' + badgeClass;
+
+  const r = result.records;
+  let listHtml = '';
+  if (r.mx.length > 0) listHtml += `<li>📧 MX: ${r.mx.map(m => `${m.exchange} (Priority: ${m.priority})`).join(', ')}</li>`;
+  if (r.a.length > 0) listHtml += `<li>🌐 A: ${r.a.join(', ')}</li>`;
+  if (r.ns.length > 0) listHtml += `<li>📡 NS: ${r.ns.join(', ')}</li>`;
+  listHtml += `<li>📅 Domain Age: ${result.domainAgeDays} days (simulated)</li>`;
+  document.getElementById('dvVerifiedRecordsList').innerHTML = listHtml;
+}
+
+document.getElementById('dvDomainForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const domain = document.getElementById('dvDomainInput').value.trim();
+  if (domain) dvVerifyDomain(domain);
+});
+
+// ─── LOOKUP (with free-tier daily quota + simulated Pro upgrade) ───
+let dvLookupActiveType = 'all';
+let dvLookupCurrent = null;
+const DV_FREE_DAILY_LIMIT = 10;
+
+function dvTodayStr() { return new Date().toISOString().slice(0, 10); }
+
+function dvUsedToday() {
+  const today = dvTodayStr();
+  return state.dnsUsage.filter(u => u.date === today).length;
+}
+
+function dvRemainingToday() {
+  if (state.dnsPlan === 'pro') return Infinity;
+  return Math.max(0, DV_FREE_DAILY_LIMIT - dvUsedToday());
+}
+
+function dvRenderUsage() {
+  const badge = document.getElementById('dvUsageBadge');
+  const upgradeCard = document.getElementById('dvUpgradeCard');
+  const upgradeMsg = document.getElementById('dvUpgradeMsg');
+  if (state.dnsPlan === 'pro') {
+    badge.textContent = '🔓 Unlimited (Pro)';
+    upgradeCard.style.display = 'none';
+    return;
+  }
+  upgradeCard.style.display = 'block';
+  const remaining = dvRemainingToday();
+  if (remaining <= 0) {
+    badge.textContent = '⛔ Limit reached today';
+    upgradeMsg.textContent = "You've used all 10 free lookups today. Upgrade for unlimited — $4.99/mo.";
+  } else {
+    badge.textContent = `🔑 ${remaining} remaining today`;
+    upgradeMsg.textContent = `Free plan includes 10 lookups a day (${dvUsedToday()} used). Upgrade for unlimited — $4.99/mo.`;
+  }
+}
+
+async function dvPerformLookup(domain) {
+  const cleanDomain = domain.toLowerCase().trim();
+  if (!cleanDomain) { dvLookupShowError('Please enter a domain'); return; }
+  if (!dvIsPlausibleDomain(cleanDomain)) { dvLookupShowError("That doesn't look like a valid domain — try something like example.com"); return; }
+  if (dvRemainingToday() <= 0) {
+    dvLookupShowError("You've used today's 10 free lookups. Upgrade for unlimited, or come back tomorrow.");
+    return;
+  }
+
+  const btn = document.getElementById('dvLookupBtn');
+  const loading = document.getElementById('dvLookupLoading');
+  btn.disabled = true;
+  btn.textContent = '⏳ Checking...';
+  loading.classList.add('show');
+  document.getElementById('dvLookupError').classList.remove('show');
+  document.getElementById('dvLookupResultsBox').innerHTML = '';
+
+  try {
+    const data = await dvResolveAll(cleanDomain, ['A', 'AAAA', 'MX', 'TXT', 'CNAME', 'NS']);
+    const records = dvParseRecords(data);
+    dvLookupCurrent = { domain: cleanDomain, records };
+    dvLookupActiveType = 'all';
+    dvRenderLookupResults();
+    dvAddHistory(cleanDomain);
+    if (state.dnsPlan !== 'pro') {
+      state.dnsUsage.push({ date: dvTodayStr() });
+      saveState();
+    }
+    dvRenderUsage();
+  } catch (err) {
+    dvLookupShowError('DNS lookup failed: ' + err.message);
+    toast('Lookup failed', true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔎 Lookup';
+    loading.classList.remove('show');
+  }
+}
+
+function dvLookupShowError(msg) {
+  const el = document.getElementById('dvLookupError');
+  el.textContent = '⚠️ ' + msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+function dvRenderLookupResults() {
+  if (!dvLookupCurrent) return;
+  const { domain, records } = dvLookupCurrent;
+  const isResolvable = records.a.length > 0 || records.aaaa.length > 0;
+  const types = [
+    { key: 'a', label: 'A' }, { key: 'aaaa', label: 'AAAA' }, { key: 'mx', label: 'MX' },
+    { key: 'txt', label: 'TXT' }, { key: 'cname', label: 'CNAME' }, { key: 'ns', label: 'NS' },
+  ];
+  let html = `<div class="flex justify-between items-center" style="flex-wrap:wrap;gap:8px;margin:10px 0 14px;">
+    <h3 style="font-family:'Cinzel',serif;font-size:15px;color:var(--navy-deep);margin:0;">${domain}</h3>
+    <span class="badge ${isResolvable ? 'stock-in' : 'stock-out'}">${isResolvable ? '✅ Resolvable' : '❌ Not resolvable'}</span>
+  </div>
+  <div class="dv-record-tabs">
+    <button data-rtab="all" class="${dvLookupActiveType === 'all' ? 'active' : ''}">All</button>
+    ${types.map(t => `<button data-rtab="${t.key}" class="${dvLookupActiveType === t.key ? 'active' : ''}">${t.label}</button>`).join('')}
+  </div>`;
+  types.forEach(t => {
+    if (dvLookupActiveType !== 'all' && dvLookupActiveType !== t.key) return;
+    const vals = records[t.key] || [];
+    html += `<div class="dv-record-card"><div class="rtype">${t.label} Records <span class="count">(${vals.length})</span></div>
+      <div class="rvals">${vals.length > 0 ? vals.map(v => `<span class="val">${typeof v === 'object' ? `${v.exchange} (Priority: ${v.priority})` : v}</span>`).join('') : '<span class="empty">No records found</span>'}</div>
+    </div>`;
+  });
+  const box = document.getElementById('dvLookupResultsBox');
+  box.innerHTML = html;
+  box.querySelectorAll('[data-rtab]').forEach(b => {
+    b.addEventListener('click', () => { dvLookupActiveType = b.dataset.rtab; dvRenderLookupResults(); });
+  });
+}
+
+document.getElementById('dvLookupForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const domain = document.getElementById('dvLookupInput').value.trim();
+  if (domain) dvPerformLookup(domain);
+});
+
+// ─── DNS Pro upgrade (simulated — see dev-note in the modal) ───
+document.getElementById('dvShowUpgradeBtn').addEventListener('click', () => {
+  if (!requireAuth('Sign in to upgrade your plan.')) return;
+  document.getElementById('dvPayForm').reset();
+  document.getElementById('dvPayStatus').classList.add('hidden');
+  document.getElementById('dvPayBtn').disabled = false;
+  document.getElementById('dvPayBtn').textContent = '⚡ Pay $4.99 (simulated)';
+  document.getElementById('dvUpgradeModal').classList.add('open');
+});
+document.getElementById('closeDvUpgradeModal').addEventListener('click', () => {
+  document.getElementById('dvUpgradeModal').classList.remove('open');
+});
+document.getElementById('dvUpgradeModal').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('dvUpgradeModal')) document.getElementById('dvUpgradeModal').classList.remove('open');
+});
+document.querySelectorAll('#dvPayMethodToggle button').forEach(btn => {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('#dvPayMethodToggle button').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.getElementById('dvPayForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  // Unlike the source demo this was adapted from, a payment detail is
+  // actually required before anything is treated as "paid" — no
+  // one-click fake charge.
+  const detail = document.getElementById('dvPayDetail').value.trim();
+  const status = document.getElementById('dvPayStatus');
+  if (!detail) { showStatus(status, 'Enter a phone number, email, or card number first.', true); return; }
+  const btn = document.getElementById('dvPayBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Processing (simulated)...';
+  setTimeout(() => {
+    state.dnsPlan = 'pro';
+    saveState();
+    dvRenderUsage();
+    document.getElementById('dvUpgradeModal').classList.remove('open');
+    toast('✅ Simulated upgrade complete — unlimited lookups. No real charge occurred, and this did not touch your Trust Score.');
+  }, 800);
+});
+
+// ============================================================
+// AUCTIONS with CATEGORY FILTER
+// ============================================================
+function fmtTime(ms) {
+  if (ms <= 0) return 'Ended';
+  const s = Math.floor(ms / 1000),
+    m = Math.floor(s / 60),
+    r = s % 60;
+  return `${m}:${r.toString().padStart(2,'0')} left`;
+}
+
+function renderCategoryFilter() {
+  const container = document.getElementById('categoryFilter');
+  const selected = state.selectedCategory || 'all';
+  const counts = {};
+  CATEGORY_KEYS.forEach(k => counts[k] = 0);
+  state.auctions.forEach(a => { if (a.category && counts[a.category] !== undefined) counts[a.category]++; });
+  const total = state.auctions.length;
+  let html = `<button class="${selected === 'all' ? 'active' : ''}" data-cat="all">◆ All <span class="cat-count">${total}</span></button>`;
+  CATEGORY_KEYS.forEach(k => {
+    const cat = CATEGORIES[k];
+    const count = counts[k] || 0;
+    html += `<button class="${selected === k ? 'active' : ''}" data-cat="${k}">${cat.icon} ${cat.label} <span class="cat-count">${count}</span></button>`;
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('button[data-cat]').forEach(btn => {
+    btn.addEventListener('click', () => { state.selectedCategory = btn.dataset.cat;
+      saveState();
+      renderCategoryFilter();
+      renderAuctions(); });
+  });
+}
+
+function renderAuctions() {
+  const grid = document.getElementById('auctionGrid');
+  const selected = state.selectedCategory || 'all';
+  let filtered = state.auctions;
+  if (selected !== 'all') filtered = state.auctions.filter(a => a.category === selected);
+  if (filtered.length === 0) {
+    grid.innerHTML =
+      `<div class="empty" style="grid-column:1/-1;"><div class="ic">🔍</div><p>No auctions in <strong>${getCategoryLabel(selected)}</strong> category right now.</p></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(a => {
+    const remaining = a.endsAt - Date.now();
+    const ended = remaining <= 0;
+    const catKey = a.category || 'electronics';
+    const catColor = getCategoryColor(catKey);
+    const catIcon = getCategoryIcon(catKey);
+    const catLabel = getCategoryLabel(catKey);
+    return `<div class="card auction" data-id="${a.id}">
+        <div class="flex justify-between items-center" style="margin-bottom:6px;">
+          <span class="badge ${ended?'locked':'live'}">${ended?'Ended':'Live'}</span>
+          <span class="cat-badge" style="background:${catColor}20;color:${catColor};">
+            <span class="dot" style="background:${catColor};"></span> ${catIcon} ${catLabel}
+          </span>
+        </div>
+        <div class="img">${a.icon}</div>
+        <div style="font-weight:600;font-size:13.5px;">${a.title}</div>
+        <div class="row">
+          <div class="price">$${a.current.toFixed(2)}<br><small>by ${a.bidder}</small></div>
+          <div class="timer" data-timer="${a.id}">${fmtTime(remaining)}</div>
+        </div>
+        <div class="bid-row">
+          <input type="number" min="${a.current+a.minIncrement}" step="1" placeholder="$${a.current+a.minIncrement}+" data-input="${a.id}" ${ended?'disabled':''}>
+          <button class="btn btn-gold sm" data-bid="${a.id}" ${ended?'disabled':''}>Bid</button>
+        </div>
+      </div>`;
+  }).join('');
+  grid.querySelectorAll('[data-bid]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.bid;
+      const input = grid.querySelector(`[data-input="${id}"]`);
+      const a = state.auctions.find(x => x.id === id);
+      const val = parseFloat(input.value);
+      const min = a.current + a.minIncrement;
+      if (!val || val < min) { toast(`Minimum bid is $${min}`); return; }
+      a.current = val;
+      a.bidder = 'You';
+      saveState();
+      renderAuctions();
+      toast(`Bid placed on ${a.title} — $${val.toFixed(2)}`);
+    });
+  });
+}
+
+setInterval(() => {
+  document.querySelectorAll('[data-timer]').forEach(el => {
+    const a = state.auctions.find(x => x.id === el.dataset.timer);
+    if (!a) return;
+    el.textContent = fmtTime(a.endsAt - Date.now());
+  });
+}, 1000);
+
+// ============================================================
+// CLUBS
+// ============================================================
+function renderClubs() {
+  const grid = document.getElementById('clubGrid');
+  grid.innerHTML = state.clubs.map(c => {
+    const pct = Math.min(100, Math.round((c.members / c.target) * 100));
+    const unlocked = c.members >= c.target;
+    const avatars = Array.from({ length: Math.min(5, c.members) }, (_, i) =>
+      `<span>${String.fromCharCode(65+i)}</span>`).join('') + (c.members > 5 ? `<span>+${c.members-5}</span>` :
+      '');
+    return `<div class="card">
+        <span class="badge ${unlocked?'gold':'open'}">${unlocked?'Bulk unlocked':'Filling up'}</span>
+        <h3 style="margin-top:10px;">${c.title}</h3>
+        <div style="font-size:12.5px;color:var(--ink-soft);">${c.members} of ${c.target} members joined</div>
+        <div class="pool-bar"><div style="width:${pct}%"></div></div>
+        <div class="row" style="display:flex;justify-content:space-between;margin-top:10px;">
+          <div><div style="font-size:11px;color:var(--ink-soft);">Solo price</div><div style="font-weight:600;">$${c.unitPrice.toFixed(2)}</div></div>
+          <div style="text-align:right;"><div style="font-size:11px;color:var(--ink-soft);">Club price</div><div style="font-weight:700;color:var(--success);">$${c.bulkPrice.toFixed(2)}</div></div>
+        </div>
+        <div class="avatars">${avatars}</div>
+        <button class="btn ${unlocked?'btn-outline':'btn-primary'} full sm" style="margin-top:12px;" data-join="${c.id}" ${unlocked?'disabled':''}>
+          ${unlocked?'Order at club price':'Join this club'}
+        </button>
+      </div>`;
+  }).join('');
+  grid.querySelectorAll('[data-join]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const c = state.clubs.find(x => x.id === btn.dataset.join);
+      c.members += 1;
+      saveState();
+      renderClubs();
+      toast(c.members >= c.target ? `${c.title} just unlocked bulk pricing!` : `Joined ${c.title}`);
+    });
+  });
+}
+
+// ============================================================
+// COURIERS
+// ============================================================
+const stages = [
+  { t: 'Order confirmed', d: 'Seller accepted the order and pinned pickup.' },
+  { t: 'Courier assigned', d: 'Tendai M. (scooter) accepted pickup.' },
+  { t: 'Picked up', d: 'Package collected from seller in Mbare.' },
+  { t: 'En route', d: 'Courier is heading to drop-off pin.' },
+  { t: 'Delivered', d: 'Buyer confirmed receipt. Trust Score updated.' },
+];
+
+function renderCourier() {
+  const line = document.getElementById('trackLine');
+  line.innerHTML = stages.map((s, i) => {
+    const cls = i < state.courierStage ? 'done' : i === state.courierStage ? 'active' : '';
+    return `<div class="track-step ${cls}"><div class="t">${s.t}</div><div class="d">${s.d}</div></div>`;
+  }).join('');
+  const btn = document.getElementById('advanceBtn');
+  btn.disabled = state.courierStage >= stages.length - 1;
+  btn.textContent = state.courierStage >= stages.length - 1 ? 'Delivered' : 'Advance to next stage';
+}
+document.getElementById('advanceBtn').addEventListener('click', () => {
+  if (state.courierStage < stages.length - 1) {
+    state.courierStage += 1;
+    saveState();
+    renderCourier();
+    toast(stages[state.courierStage].t);
+  }
+});
+
+// ============================================================
+// FEE GATE
+// ============================================================
+function renderGate() {
+  const card = document.getElementById('gateCard');
+  if (!state.gateUnlocked) {
+    card.innerHTML =
+      `<div class="gate"><div class="lock">🔒</div><h3>Delivery details locked</h3><p>Pay a one-time $1.50 unlock fee to reveal the buyer's pin-drop and phone number. Item payment happens directly between you and the buyer.</p><button class="btn btn-gold" id="unlockBtn">Unlock for $1.50</button></div>`;
+    document.getElementById('unlockBtn').addEventListener('click', () => { state.gateUnlocked = true;
+      saveState();
+      renderGate();
+      toast('Delivery details unlocked'); });
+  } else {
+    card.innerHTML =
+      `<div class="unlocked"><h3 style="color:var(--gold-soft);margin:0 0 12px;">Delivery details</h3><div class="kv"><span>Buyer</span><span>T. Moyo</span></div><div class="kv"><span>Phone</span><span class="mono">+263 77 493 XXXX</span></div><div class="kv"><span>Pin drop</span><span>Mbare Msika, Stall 14</span></div><div class="kv"><span>Landmark</span><span>Blue gate, opposite bottle store</span></div><button class="btn btn-outline sm" style="margin-top:14px;color:#EDE7D6;border-color:rgba(237,231,214,.3);" id="relockBtn">Reset gate</button></div>`;
+    document.getElementById('relockBtn').addEventListener('click', () => { state.gateUnlocked = false;
+      saveState();
+      renderGate(); });
+  }
+}
+
+// ============================================================
+// SELLER DEPOSIT
+// ============================================================
+function renderDeposit() {
+  const card = document.getElementById('depositCard');
+  if (!card) return;
+  const d = state.sellerDeposit || { enabled: false, amount: 10 };
+  card.innerHTML =
+    `<div class="dep-row"><div class="dep-copy"><h3>Seller Deposit <span style="font-weight:400;color:var(--ink-soft);font-size:12px;">(optional)</span></h3><p>Post a refundable deposit against this listing to signal you're a committed seller. Buyers see a "Deposit-Backed" badge before they pay the unlock fee.</p></div><label class="tswitch"><input type="checkbox" id="depositToggle" ${d.enabled ? 'checked' : ''}><span class="tslider"></span></label></div><div class="dep-detail" id="depDetail" style="${d.enabled ? '' : 'display:none;'}"><div class="dep-amount-row"><label for="depositAmount">Deposit amount</label><select id="depositAmount">${[5,10,20,50].map(v=>`<option value="${v}" ${d.amount===v?'selected':''}>$${v}</option>`).join('')}</select></div><p class="dep-note">Refunded automatically once the buyer confirms the item matched the listing. Forfeited to the buyer as compensation if the seller cancels after the fee gate unlocks.</p><div class="dep-badge">🛡️ Deposit-Backed Seller — $${d.amount} held</div></div>`;
+  document.getElementById('depositToggle').addEventListener('change', (e) => {
+    state.sellerDeposit = state.sellerDeposit || { enabled: false, amount: 10 };
+    state.sellerDeposit.enabled = e.target.checked;
+    saveState();
+    renderDeposit();
+    toast(e.target.checked ? 'Seller deposit enabled for this listing' : 'Seller deposit removed');
+  });
+  const amountEl = document.getElementById('depositAmount');
+  if (amountEl) {
+    amountEl.addEventListener('change', (e) => { state.sellerDeposit.amount = Number(e.target.value);
+      saveState();
+      renderDeposit(); });
+  }
+}
+
+// ============================================================
+// SECURITY SCORE
+// ============================================================
+const securityLayers = [
+  { num: 1, color: 'gold', icon: '🪪', title: 'KYC — Know Your Customer Identity Verification',
+    sub: 'Every seller verified before listing. Every buyer verified before bidding.', status: 'planned',
+    trust: 'feeds' },
+  { num: 2, color: 'gold', icon: '⭐', title: 'Dynamic Trust Score System',
+    sub: 'Every user gets a live trust score from 0–100, visible on every listing.', status: 'live', trust: 'engine' },
+  { num: 3, color: 'blue', icon: '💳', title: 'On-Platform Payments Only',
+    sub: 'Payment proof is captured on-platform; funds still move via EcoCash/Paynow/bank rails directly.',
+    status: 'partial', trust: 'feeds' },
+  { num: 4, color: 'green', icon: '🤖', title: 'AI Listing Scanner',
+    sub: 'Every new listing scanned automatically before going live.', status: 'planned', trust: null },
+  { num: 5, color: 'gold', icon: '🔒', title: 'New Seller Limits — Graduated Trust',
+    sub: "New accounts can't immediately list high-value items.", status: 'planned', trust: 'reads' },
+  { num: 6, color: 'blue', icon: '⭐', title: 'Verified Ratings & Reviews',
+    sub: 'Reviews only possible after a real completed transaction.', status: 'planned', trust: 'feeds' },
+  { num: 7, color: 'green', icon: '💬', title: 'In-App Messaging Only',
+    sub: 'Buyer-seller chat stays inside Tyranqué; off-platform requests are a red flag.', status: 'planned',
+    trust: 'feeds' },
+  { num: 8, color: 'gold', icon: '⚖️', title: 'Fast Dispute Resolution — 72hr Guarantee',
+    sub: 'Buyer raises dispute → Tyranqué mediates → resolved within 72 hours.', status: 'planned', trust: 'feeds' },
+  { num: 9, color: 'red', icon: '🚨', title: 'One-Click Report System',
+    sub: 'Every listing and profile has a visible report button.', status: 'planned', trust: 'feeds' },
+  { num: 10, color: 'navy', icon: '📲', title: 'Device Fingerprinting',
+    sub: "Banned scammers can't just create a new account — their device is banned too.", status: 'planned',
+    trust: null },
+  { num: 11, color: 'green', icon: '📚', title: 'Buyer & Seller Education',
+    sub: 'The off-platform payment warning on checkout is a first real touchpoint.', status: 'partial', trust: null },
+  { num: 12, color: 'gold', icon: '💰', title: 'High-Value Item Seller Deposit',
+    sub: 'Sellers post a small refundable deposit — skin in the game.', status: 'live', trust: 'reads' },
+];
+const trustRelationLabel = { engine: '⚙️ Trust Score engine', feeds: '🔗 Feeds Trust Score',
+  reads: '📥 Gated by Trust Score' };
+
+function renderSecurity() {
+  const weight = { live: 1, partial: 0.5, planned: 0 };
+  const pct = Math.round(securityLayers.reduce((sum, l) => sum + weight[l.status], 0) / securityLayers.length * 100);
+  const liveCount = securityLayers.filter(l => l.status === 'live').length;
+  const trustLinkedCount = securityLayers.filter(l => l.trust).length;
+  document.getElementById('secRing').style.setProperty('--sp', pct);
+  document.getElementById('secScoreVal').textContent = pct + '%';
+  document.getElementById('secSummaryRing').style.setProperty('--sp', pct);
+  document.getElementById('secSummaryRing').setAttribute('data-v', pct + '%');
+  document.getElementById('secSummaryTitle').textContent = `${liveCount} of ${securityLayers.length} layers live in this demo`;
+  document.getElementById('secSummarySub').textContent =
+    `${trustLinkedCount} of ${securityLayers.length} layers connect directly to the Trust Score below — the rest (listing scanning, device fingerprinting, education) work independently of it.`;
+  document.getElementById('secLayerList').innerHTML = securityLayers.map(l => {
+    const pillLabel = l.status === 'live' ? 'Live' : l.status === 'partial' ? 'Partial' : 'Planned';
+    const trustTag = l.trust ? `<span class="sec-feeds-tag">${trustRelationLabel[l.trust]}</span>` : '';
+    return `<div class="sec-layer" id="secLayer-${l.num}">
+        <div class="sec-layer-num ${l.color}">${l.num}</div>
+        <div style="flex:1;">
+          <div class="sec-layer-row-top">
+            <div>
+              <div class="sec-layer-title">${l.icon} ${l.title}</div>
+              <div class="sec-layer-sub">${l.sub}</div>
+              ${trustTag}
+            </div>
+            <span class="sec-status-pill ${l.status}">${pillLabel}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openSecurityModal(highlightNum) {
+  document.getElementById('securityModal').classList.add('open');
+  if (highlightNum) {
+    setTimeout(() => {
+      const row = document.getElementById('secLayer-' + highlightNum);
+      if (!row) return;
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      row.classList.add('highlight');
+      setTimeout(() => row.classList.remove('highlight'), 1800);
+    }, 80);
+  }
+}
+document.getElementById('securityBadge').addEventListener('click', () => openSecurityModal());
+document.getElementById('viewLayersFromTrust').addEventListener('click', () => openSecurityModal(2));
+document.querySelectorAll('.factor-tag').forEach(btn => {
+  btn.addEventListener('click', () => openSecurityModal(Number(btn.dataset.layer)));
+});
+document.getElementById('closeSecurityModal').addEventListener('click', () => { document.getElementById('securityModal')
+    .classList.remove('open'); });
+document.getElementById('securityModal').addEventListener('click', (e) => { if (e.target === document.getElementById(
+      'securityModal')) document.getElementById('securityModal').classList.remove('open'); });
+
+// ============================================================
+// ADMIN
+// ============================================================
+function renderAdmin() { document.getElementById('stateDump').textContent = JSON.stringify(state, null, 2); }
+document.getElementById('resetBtn').addEventListener('click', () => {
+  localStorage.removeItem(STORE_KEY);
+  state = loadState();
+  renderAll();
+  toast('Demo data reset');
+});
+
+// ============================================================
+// KYC VERIFICATION, TERMS ACCEPTANCE, DISPUTES
+// ============================================================
+function currentMockUser() {
+  const email = currentMockEmail();
+  if (!email) return null;
+  return state.mockUsers.find(u => u.email === email) || null;
+}
+
+function kycIsApproved(user) {
+  return !!(user && user.kyc && user.kyc.status === 'approved' && user.termsAccepted);
+}
+
+function renderKycStatus() {
+  const topBadge = document.getElementById('kycTopBadge');
+  const display = document.getElementById('kycStatusDisplay');
+  const user = currentMockUser();
+
+  if (!user) {
+    topBadge.textContent = '⚠️ Unverified';
+    topBadge.className = 'badge pending';
+    if (display) display.innerHTML = '<div class="text-sm text-gray">Sign in to check your verification status.</div>';
+    return;
+  }
+
+  const status = user.kyc?.status || 'unverified';
+  if (kycIsApproved(user)) {
+    topBadge.textContent = '✅ Verified';
+    topBadge.className = 'badge verified';
+    if (display) display.innerHTML = `<div class="verification-badge verified"><span>✅</span><div><strong>Verified Seller</strong><br><span class="text-sm text-gray">You're verified and can list products for sale.</span></div></div>`;
+  } else if (status === 'submitted') {
+    topBadge.textContent = '⏳ Pending';
+    topBadge.className = 'badge pending';
+    if (display) display.innerHTML = `<div class="verification-badge pending"><span>⏳</span><div><strong>Under Review</strong><br><span class="text-sm text-gray">Your documents were submitted and are awaiting admin review.</span></div></div>`;
+  } else if (status === 'rejected') {
+    topBadge.textContent = '❌ Rejected';
+    topBadge.className = 'badge rejected';
+    if (display) display.innerHTML = `<div class="verification-badge rejected"><span>❌</span><div><strong>Verification Rejected</strong><br><span class="text-sm text-gray">Please review your details and re-submit.</span></div></div>`;
+  } else {
+    topBadge.textContent = '⚠️ Unverified';
+    topBadge.className = 'badge pending';
+    if (display) display.innerHTML = `<div class="verification-badge pending"><span>⚠️</span><div><strong>Not Verified</strong><br><span class="text-sm text-gray">Complete KYC to list products for sale.</span></div></div>`;
+  }
+}
+document.getElementById('kycTopBadge').addEventListener('click', () => document.querySelector('[data-view="kyc"]').click());
+
+document.getElementById('startKycBtn').addEventListener('click', () => {
+  if (!requireAuth('Sign in to start verification.')) return;
+  const user = currentMockUser();
+  if (kycIsApproved(user)) { toast('You are already verified.'); return; }
+  document.getElementById('kycForm').reset();
+  document.getElementById('kycStatus').classList.add('hidden');
+  document.getElementById('kycModal').classList.add('open');
+});
+document.getElementById('closeKycModal').addEventListener('click', () => document.getElementById('kycModal').classList.remove('open'));
+document.getElementById('kycModal').addEventListener('click', (e) => { if (e.target === document.getElementById('kycModal')) document.getElementById('kycModal').classList.remove('open'); });
+
+document.getElementById('kycForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const status = document.getElementById('kycStatus');
+  const user = currentMockUser();
+  if (!user) { showStatus(status, 'Please sign in first.', true); return; }
+  btn.disabled = true;
+  user.kyc = {
+    status: 'submitted',
+    submitted: new Date().toISOString(),
+    decided: null,
+    fullName: document.getElementById('kycFullName').value.trim(),
+    idType: document.getElementById('kycIdType').value,
+    idNumber: document.getElementById('kycIdNumber').value.trim(),
+    business: document.getElementById('kycBusiness').value.trim(),
+    taxId: document.getElementById('kycTaxId').value.trim(),
+    phone: document.getElementById('kycPhone').value.trim(),
+    address: document.getElementById('kycAddress').value.trim(),
+  };
+  saveState();
+  document.getElementById('kycModal').classList.remove('open');
+  toast('Verification submitted — an admin will review it shortly.');
+  renderKycStatus();
+  renderProducts();
+  btn.disabled = false;
+});
+
+document.getElementById('acceptTermsBtn').addEventListener('click', () => {
+  const checkbox = document.getElementById('acceptTerms');
+  const status = document.getElementById('termsStatus');
+  if (!requireAuth('Sign in to accept the Terms of Service.')) return;
+  if (!checkbox.checked) { showStatus(status, 'Please check the box to accept the Terms of Service.', true); return; }
+  const user = currentMockUser();
+  user.termsAccepted = true;
+  saveState();
+  showStatus(status, kycIsApproved(user) ? '✅ Terms accepted — you can now sell on Tyranqué.' : '✅ Terms accepted. Complete KYC Verification to start selling.', false);
+  toast('Terms of Service accepted.');
+  renderKycStatus();
+  renderProducts();
+});
+
+// ─── Disputes ───
+document.getElementById('disputeForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!requireAuth('Sign in to file a dispute.')) return;
+  const reference = document.getElementById('disputeReference').value.trim();
+  const reason = document.getElementById('disputeReason').value;
+  const description = document.getElementById('disputeDescription').value.trim();
+  if (!reference || !reason || !description) { toast('Please fill in all fields.', true); return; }
+  const email = currentMockEmail();
+  state.disputes.push({
+    id: genMockId(),
+    buyerEmail: email,
+    reference,
+    reason,
+    description,
+    status: 'open',
+    createdAt: new Date().toISOString(),
+    resolvedAt: null,
+    resolution: null,
+  });
+  saveState();
+  toast('Dispute filed — you should hear back within 72 hours.');
+  renderDisputes();
+  e.target.reset();
+});
+
+function renderDisputes() {
+  const list = document.getElementById('disputeList');
+  if (!list) return;
+  const email = currentMockEmail();
+  if (!email) { list.innerHTML = '<p class="text-sm text-gray">Sign in to view your disputes.</p>'; return; }
+  const mine = state.disputes.filter(d => d.buyerEmail === email);
+  if (!mine.length) { list.innerHTML = '<p class="text-sm text-gray">No disputes filed.</p>'; return; }
+  list.innerHTML = mine.slice().reverse().map(d => `
+    <div class="kv" style="flex-direction:column;align-items:flex-start;gap:2px;">
+      <div class="flex justify-between items-center" style="width:100%;">
+        <span style="font-weight:600;">${d.reference}</span>
+        <span class="badge ${d.status === 'resolved' ? 'verified' : d.status === 'rejected' ? 'rejected' : 'pending'}">${d.status}</span>
+      </div>
+      <span class="text-sm text-gray">${d.reason.replace(/_/g,' ')}${d.resolution ? ' · ' + d.resolution : ''}</span>
+    </div>`).join('');
+}
+
+// ─── Admin: KYC review + dispute resolution ───
+function renderKycAdmin() {
+  const wrap = document.getElementById('pendingKycList');
+  if (!wrap) return;
+  const pending = state.mockUsers.filter(u => u.kyc && u.kyc.status === 'submitted');
+  if (!pending.length) { wrap.innerHTML = '<p class="text-sm text-gray">No pending reviews.</p>'; return; }
+  wrap.innerHTML = pending.map(u => `
+    <div class="kv" style="flex-direction:column;align-items:flex-start;gap:6px;">
+      <div><strong>${u.name}</strong> <span class="text-sm text-gray">${u.email}</span></div>
+      <div class="text-sm text-gray">${u.kyc.fullName} · ${u.kyc.idType} · Tax ID: ${u.kyc.taxId}</div>
+      <div class="flex gap-2">
+        <button class="btn btn-success sm" onclick="approveKyc('${u.id}')">Approve</button>
+        <button class="btn btn-danger sm" onclick="rejectKyc('${u.id}')">Reject</button>
+      </div>
+    </div>`).join('');
+}
+window.approveKyc = function(userId) {
+  const user = state.mockUsers.find(u => String(u.id) === String(userId));
+  if (!user) return;
+  user.kyc.status = 'approved';
+  user.kyc.decided = new Date().toISOString();
+  saveState();
+  renderKycAdmin(); renderKycStatus(); renderProducts();
+  toast('Approved ' + user.name + '.');
+};
+window.rejectKyc = function(userId) {
+  const user = state.mockUsers.find(u => String(u.id) === String(userId));
+  if (!user) return;
+  user.kyc.status = 'rejected';
+  user.kyc.decided = new Date().toISOString();
+  saveState();
+  renderKycAdmin(); renderKycStatus(); renderProducts();
+  toast('Rejected ' + user.name + '\'s submission.');
+};
+
+function renderDisputesAdmin() {
+  const wrap = document.getElementById('openDisputesList');
+  if (!wrap) return;
+  const open = state.disputes.filter(d => d.status === 'open');
+  if (!open.length) { wrap.innerHTML = '<p class="text-sm text-gray">No open disputes.</p>'; return; }
+  wrap.innerHTML = open.map(d => `
+    <div class="kv" style="flex-direction:column;align-items:flex-start;gap:6px;">
+      <div><strong>${d.reference}</strong> <span class="text-sm text-gray">${d.buyerEmail} · ${d.reason.replace(/_/g,' ')}</span></div>
+      <div class="text-sm text-gray">${d.description}</div>
+      <div class="flex gap-2">
+        <button class="btn btn-success sm" onclick="resolveDispute('${d.id}')">Resolve (refund)</button>
+        <button class="btn btn-danger sm" onclick="rejectDispute('${d.id}')">Reject</button>
+      </div>
+    </div>`).join('');
+}
+window.resolveDispute = function(disputeId) {
+  const d = state.disputes.find(x => String(x.id) === String(disputeId));
+  if (!d) return;
+  d.status = 'resolved'; d.resolvedAt = new Date().toISOString(); d.resolution = 'Refund issued';
+  saveState();
+  renderDisputesAdmin(); renderDisputes();
+  toast('Dispute resolved — refund issued.');
+};
+window.rejectDispute = function(disputeId) {
+  const d = state.disputes.find(x => String(x.id) === String(disputeId));
+  if (!d) return;
+  d.status = 'rejected'; d.resolvedAt = new Date().toISOString(); d.resolution = 'No refund — insufficient evidence';
+  saveState();
+  renderDisputesAdmin(); renderDisputes();
+  toast('Dispute rejected.');
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const titles = {
+  auctions: ['Marketplace', 'Live Auctions'],
+  clubs: ['Marketplace', 'Club Buying'],
+  couriers: ['Fulfilment', 'Couriers'],
+  gate: ['Payments', 'Fee Gate'],
+  trust: ['Reputation', 'Trust Score'],
+  verify: ['Reputation', 'Verify Domain'],
+  shop: ['Business', 'My Shop'],
+  inventory: ['Business', 'Inventory'],
+  sourcing: ['Procurement', 'Tyranqué Cart — Sourcing Calc'],
+  cart: ['Checkout', 'Cart & Payment Proof'],
+  property: ['Marketplace', 'Property'],
+  kyc: ['Compliance', 'KYC Verification'],
+  disputes: ['Compliance', 'Disputes'],
+  legalterms: ['Compliance', 'Terms & Compliance'],
+  admin: ['System', 'Admin']
+};
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = btn.dataset.view;
+    document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+    document.getElementById('view-' + v).classList.add('active');
+    document.getElementById('crumb').textContent = titles[v][0];
+    document.getElementById('topbarTitle').textContent = titles[v][1];
+    if (v === 'admin') { renderAdmin(); renderKycAdmin(); renderDisputesAdmin(); }
+    if (v === 'cart') { fetchCart();
+      fetchProofHistory(); }
+    if (v === 'sourcing') renderSourcing();
+    if (v === 'property') fetchProperties();
+    if (v === 'verify') { dvRenderAlreadyNotice(); dvRenderHistory(); dvRenderUsage(); }
+    if (v === 'kyc') renderKycStatus();
+    if (v === 'disputes') renderDisputes();
+    if (v === 'auctions') { renderCategoryFilter();
+      renderAuctions(); }
+  });
+});
+
+// ============================================================
+// INIT
+// ============================================================
+function renderAll() {
+  renderTrust();
+  renderCategoryFilter();
+  renderAuctions();
+  renderClubs();
+  renderCourier();
+  renderGate();
+  renderDeposit();
+  renderSecurity();
+  renderAdmin();
+  renderKycAdmin();
+  renderDisputesAdmin();
+  renderCart();
+  renderProofHistory();
+  renderSourcing();
+  updateAuthUI();
+}
+
+renderAll();
+
+document.getElementById('apiBadge').textContent = MOCK_MODE ? 'mock (local)' : API_BASE.replace(/^https?:\/\//, '');
+document.getElementById('apiBadge').title = MOCK_MODE ?
+  'Auth/Shop/Products/Cart are simulated in localStorage. Flip MOCK_MODE to false once a real backend is deployed.' :
+  'Talking to ' + API_BASE;
+
+console.log('🚀 Tyranqué Business Platform loaded');
+console.log('🔗 API:', API_BASE);
+</script>
+</body>
+</html>
